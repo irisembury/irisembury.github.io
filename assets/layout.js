@@ -861,9 +861,8 @@ function tocSetup() {
         if (pageHeadings.length < 3) { return; }
         page_.insertAdjacentHTML("afterbegin",`<nav class="toc"></nav>`);
         page_.insertAdjacentHTML("beforeend",`<div class="page-spacer"></div>`);
-        if (!document.querySelector('.article__top h1')) { pageHeadings = pageHeadings.slice(1); }
         tocElement = document.querySelector(".toc");
-        tocElement.innerHTML = '<div class="toc-title">This page contents</div><div class="toc-row"><a class="pseudo-link" onclick="scrollToTop()">(Top)</a></div>' + pageHeadings.map( heading => `<div class="toc-row ${ heading.tagName.toLowerCase() }"><a href="#${ heading.id }">${ heading.innerHTML }</a></div>` ).join('');
+        tocElement.innerHTML = '<div class="toc-title">This page contents</div><div class="toc-row"><a class="pseudo-link" onclick="scrollToTop()">(Top)</a></div>' + pageHeadings.slice(1).map( heading => `<div class="toc-row ${ heading.tagName.toLowerCase() }"><a href="#${ heading.id }">${ heading.innerHTML }</a></div>` ).join('');
         tocElement.scrollTo({ behavior: "instant", top: 0 })
         rowsInToc = Array.from(tocElement.getElementsByClassName("toc-row"));
         window.addEventListener("scroll", tocUpdate);
@@ -973,14 +972,16 @@ function loadBody() {
         </div>`
     );
 }
+
 function articleTop(chunk) {
     const output = { title:'', subtitle:'', date:'', mirrors:'' }
     const rows = chunk.split("\n").forEach(
         x => {
-            if (x.startsWith("title:")) { output.title = `<h1>${ autoFormat(x.substring(x.indexOf(":") + 1).trim()) }</h1>`; }
-            if (x.startsWith("subtitle:")) { output.subtitle = `<h2>${ autoFormat(x.substring(x.indexOf(":") + 1).trim()) }</h2>`; }
-            if (x.startsWith("date:")) { output.date = `<div class="page-date">${ dateFromISO(x.substring(x.indexOf(":") + 1).trim()) }</div>`; }
-            if (x.startsWith("mirrors:")) { output.mirrors = `<div class="page-mirrors label-external">This page's contents were also posted in other places: ${ x.substring(x.indexOf(":") + 1).trim().split(",").map(m => linkParse(m,2)).join("") }</div>`; }
+            x = x.trim();
+            if (x.startsWith("title:")) { x = x.substring('title:'.length).trim(); if (x.length) { output.title = `<h1 class="for-toc">${ autoFormat(x) }</h1>`; } document.title = x; }
+            if (x.startsWith("subtitle:")) { x = x.substring('subtitle:'.length).trim(); if (x.length) { output.subtitle = `<h2>${ autoFormat(x) }</h2>`; } }
+            if (x.startsWith("date:")) { x = x.substring('date:'.length).trim(); if (x.length) { output.date = `<div class="page-date">${ dateFromISO(x) }</div>`; } }
+            if (x.startsWith("mirrors:")) { x = x.substring('mirrors:'.length).trim(); if (x.length) { output.mirrors = `<div class="page-mirrors label-external">This page's contents were also posted in other places: ${ x.split(",").map(m => linkParse(m,2)).join("") }</div>`; } }
             if (x == "toc") { loadToc = true; }
             if (x == "wide") { HTML.classList.add("wider"); }
             if (x.toLowerCase() == "unsetwidth") {
@@ -997,7 +998,6 @@ function articleTop(chunk) {
             }
         }
     );
-    
     document.querySelector('.article')?.insertAdjacentHTML('afterbegin', `<div class="article__top">
         ${ output.title }
         ${ output.subtitle }
