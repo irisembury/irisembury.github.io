@@ -42,7 +42,7 @@
         .page-list {
             display: grid;
             grid-template-columns: auto min-content;
-            gap: 14px 10px;
+            gap: 13px 10px;
             margin-inline: auto;
             line-height: 1.25;
             align-items: center;
@@ -149,51 +149,52 @@ window.addEventListener('load', function() {
     */
     
     const pageList = `
-        Political livestreamers | political-livestreamers | 2026-11-28
-        A review of Leftist YouTube | leftist-youtube | 2026-10-07
-        A synopsis of American decline | american-decline | 2026-01-28
-        Allende and Pinochet | allende-and-pinochet | 2026-08-09
-        Bernie Sanders and the Military Industrial Complex | bias-normal-white-men | 2024-12-16
-        Canada's plan for a sovereign wealth fund | canada-sovereign-wealth-fund | 2026-04-29
-        Elon Musk and the Nazi Salute | elon-musk-nazi-salute | 2025-01-24
-        Fetishism and politics | fetishism-politics | 2024-11-14
-        Floor crossings | floor-crossings | 2026-04-17
-        How bad is America? | how-bad-is-america | 2026-07-01
-        Israel and Palestine | israel-palestine | 2025-07-27
-        Liberal conservatism | liberal-conservatism | 2026-03-24
-        Liberalism not leftism | liberalism-not-leftism | 2025-09-19
-        Lies about Elizabeth Warren and Hillary Clinton | lies-about-warren-clinton | 2024-12-19
-        Lies about Ilhan Omar | lies-about-ilhan-omar | 2025-08-25
-        Mark Robinson | mark-robinson | 2024-12-15
-        Medical Assistance in Dying in Canada | maid | 2026-09-14
-        Nick Shirley and the Somali day cares | somali-day-cares | 2026-01-02
-        Notes on India | india | 2025-10-24
-        On AfD's victory in Saxony-Anhalt | afd-victory-2026 | 2026-09-08
-        Poor Things (film) | poor-things | 2024-10-31
-        Sex, gender, and transsexuals | sex-gender-transsexuals | 2024-11-19
-        The 2024 Destiny, Morris, Finkelstein, Rabbani debate | bonnell-finkelstein-debate | 2026-10-14
-        The case for abortion | abortion | 2026-02-18
-        The Conservative Party's hard problem | conservative-party-hard-problem | 2026-05-01
-        The many problems with Pierre Poilievre | pierre-poilievre | 2026-08-03
-        Thoughts on airport privatization | airport-privatization | 2026-09-20
-        Thoughts on immigration | immigration | 2025-11-06
-        Thoughts on Reddit | reddit | 2025-12-30
-        Types of masculinity | types-of-masculinity | 2024-11-08
-        Voters and rational ignorance | rational-ignorance | 2025-12-30
-        What was the Freedom Convoy? | freedom-convey | 2026-06-15
-        What's the Trump appeal? | trump-appeal | 2024-12-03
-        What's with Trump and Russia? | trump-and-russia | 2025-03-06
-        Why get bottom surgery? | why-bottom-surgery | 2025-02-09
+        abortion | The case for abortion | 2026-02-18
+        afd-victory-2026 | On AfD's victory in Saxony-Anhalt | 2026-09-08
+        airport-privatization | Thoughts on airport privatization | 2026-09-20
+        allende-and-pinochet | Allende and Pinochet | 2026-08-09
+        american-decline | A synopsis of American decline | 2026-01-28
+        bernie-military-industrial-complex | Bernie Sanders and the Military Industrial Complex | 2024-12-16
+        bias-normal-white-men | Our bias for normal white men | 2024-11-26
+        bonnell-finkelstein-debate | The 2024 Destiny, Morris, Finkelstein, Rabbani debate | 2026-10-14
+        canada-sovereign-wealth-fund | Canada's plan for a sovereign wealth fund | 2026-04-29
+        conservative-party-hard-problem | The Conservative Party's hard problem | 2026-05-01
+        elon-musk-nazi-salute | Elon Musk and the Nazi Salute | 2025-01-24
+        fetishism-politics | Fetishism and politics | 2024-11-14
+        floor-crossings | Floor crossings | 2026-04-17
+        freedom-convey | What was the Freedom Convoy? | 2026-06-15
+        how-bad-is-america | How bad is America? | 2026-07-01
+        immigration | Thoughts on immigration | 2025-11-06
+        india | Notes on India | 2025-10-24
+        israel-palestine | Israel and Palestine | 2025-07-27
+        leftist-youtube | A review of Leftist YouTube | 2026-10-07
+        liberal-conservatism | Liberal conservatism | 2026-03-24
+        liberalism-not-leftism | Liberalism not leftism | 2025-09-19
+        ilhan-omar | Lies about Ilhan Omar | 2025-08-25
+        lies-warren-clinton | Lies about Elizabeth Warren and Hillary Clinton | 2024-12-19
+        maid | Medical Assistance in Dying in Canada | 2026-09-14
+        mark-robinson | Mark Robinson | 2024-12-15
+        pierre-poilievre | The many problems with Pierre Poilievre | 2026-08-03
+        political-livestreamers | Political livestreamers: Hasan Piker, Asmongold, & the Piker--Klein feud | 2026-11-28
+        poor-things | Poor Things (film) | 2024-10-31
+        rational-ignorance | Voters and rational ignorance | 2025-12-30
+        reddit | Thoughts on Reddit | 2025-12-30
+        sex-gender-transsexuals | Sex, gender, and transsexuals | 2024-11-19
+        somali-day-cares | Nick Shirley and the Somali day cares | 2026-01-02
+        trump-and-russia | What's with Trump and Russia? | 2025-03-06
+        trump-appeal | What's the Trump appeal? | 2024-12-03
+        types-of-masculinity | Types of masculinity | 2024-11-08
+        why-bottom-surgery | Why get bottom surgery? | 2025-02-09
     `.split("\n").filter(n => n.trim().length > 2).map(
         line => {
             line = line.trim().replaceAll('\\|','&verbar;').split("|");
             while (line.length < 3) { line.push('') }
-            return { title:line[0].trim(), url:line[1].trim(), date:line[2].trim() }
+            return { url:line[0].trim(), title:line[1].trim(), date:line[2].trim() }
         }
     ).sort((a,b) => {
         return (parseInt(b.date.replace(/[^0-9]/g,''))||0) - (parseInt(a.date.replace(/[^0-9]/g,''))||0)
     }).map(
-        c => `<div class="col-1"><a href="page/${ c.url }/index.html">${ c.title }</a></div><div class="col-2"><span>${ c.date }</span></div>`
+        c => `<div class="col-1"><a href="page/${ c.url }/index.html">${ c.title.replaceAll('---','&mdash;').replaceAll('--','&ndash;') }</a></div><div class="col-2"><span>${ c.date }</span></div>`
     ).join('')
     
     document.querySelector('.page-list')?.insertAdjacentHTML('beforeend', pageList);

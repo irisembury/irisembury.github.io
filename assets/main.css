@@ -96,7 +96,7 @@
             .article .article__top { margin-bottom: 24px; display: grid; gap: 12px; }
             .article .article__top > * { margin: 0; }
                 .article .article__top h1 { margin-bottom: 10px; font: 800 italic 40px/1.1 Raleway,Roboto,sans-serif; color: light-dark(black,white); }
-                .article .article__top h2 { font: 400 22px/1.3 Raleway,Roboto,sans-serif; color: var(--grey-4,#444); }
+                .article .article__top h2 { margin-bottom: 4px; font: 400 22px/1.3 Raleway,Roboto,sans-serif; color: var(--grey-4,#444); }
                 .article .article__top .page-date { font: 17px/1 Roboto,sans-serif; color: var(--grey-6,#666); }
                 .article .article__top .page-mirrors { font: 16px/1 'Segoe UI',system-ui; color: var(--grey-8,grey); }
                     .page-mirrors a { display: inline-flex; align-items: center; padding: 4px 6px; }
