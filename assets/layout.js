@@ -45,7 +45,7 @@ function init() {
     else if (!document.title.endsWith("Iris Embury")) { document.title += " | Iris Embury"; }
 }
 
-function dateFromISO(datestring, tag = 0, datelength = 0) {
+function dateFromISO(datestring) {
     /* this converts ISO 8601 date format (YYYYMMDD) into YYYY Month D */
     /* mode 0 = raw datestring return, mode 1 = time element */
     let input = datestring.replace(/\D/g, "")
@@ -53,20 +53,10 @@ function dateFromISO(datestring, tag = 0, datelength = 0) {
         const iso = input.substring(0,4) + "-" + input.substring(4,6) + "-" + input.substring(6,8);
         let [year,month,day] = iso.split("-").map(Number);
         if (month >= 1 && month <= 12) {
+            let monthLong = { 1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June", 7: "July", 8: "August", 9: "September", 10: "October", 11: "November", 12: "December" }[month];
+            let monthShort = { 1: "Jan", 2: "Feb", 3: "March", 4: "April", 5: "May", 6: "June", 7: "July", 8: "Aug", 9: "Sept", 10: "Oct", 11: "Nov", 12: "Dec" }[month];
             
-            if (datelength == 0) {
-                month = { 1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "June", 7: "July", 8: "Aug", 9: "Sept", 10: "Oct", 11: "Nov", 12: "Dec" }[month]
-            }
-            else {
-                month = { 1: "January", 2: "February", 3: "March", 4: "Aprril", 5: "May", 6: "June", 7: "July", 8: "August", 9: "September", 10: "October", 11: "November", 12: "December" }[month]
-            }
-            
-            if (tag == 0) {
-                datestring = year + " " + month + " " + day;
-            }
-            else {
-                datestring = '<time title="ISO: '+ iso +'" datetime="'+ iso +'">'+ year + " " + month + " " + day +'</time>';
-            }
+            datestring = `<time title="ISO: ${iso}" datetime="${iso}">${monthShort} ${day}, ${year}</time>`;
         }
     }
     /* if anything fails, just return the value that was passed unaltered */

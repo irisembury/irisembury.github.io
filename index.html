@@ -18,13 +18,13 @@
         .text-panel li { margin-top: 6px; }
         .text-panel h3 { font-family: inherit; font-size: inherit; }
     
-    .tab-buttons { color: var(--grey-8,grey); font: 400 16px/1 Roboto,sans-serif,sans-serif; gap: 15px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); padding: 0 20px; display: flex; flex-wrap: wrap; text-align: center; }
-        .tab-buttons > div { min-width: 50px; border-bottom: 3px solid transparent; padding: 10px 14px 7px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
-        .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,grey); }
+    .tab-buttons { color: var(--grey-8,grey); font: 400 16px/1 Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); padding: 0 18px; display: flex; flex-wrap: wrap; text-align: center; }
+        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 7px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+        .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,#777); }
         .tab-buttons > div.selected {
-            color: var(--grey-3,#3);
-            border-color: light-dark(#6377b1,#7077ad);
-            font-weight: 600;
+            color: var(--grey-3,#333);
+            border-color: light-dark(#4c4c4c,#72747b);
+            font-weight: 700;
         }
         
         @media (max-width: 480px) {
@@ -46,7 +46,7 @@
             margin-inline: auto;
             line-height: 1.25;
             align-items: center;
-            max-width: 575px;
+            max-width: 750px;
             color: var(--grey-7,#777);
         }
             .page-list .col-1 { grid-column: 1; }
@@ -75,13 +75,49 @@
 <div id="page">
 <div>
     <div class="main-layout tab-buttons">
-        <div class="text-docs">Text</div>
-        <div class="videos">Videos</div>
+        <div class="site-front">Links</div>
+        <div class="text-directory">Text</div>
+        <div class="video-directory">Videos</div>
     </div>
     <div class="tab-panels">
-        <div class="text-docs">
+        <div class="site-front">
             <div>
-                <div class="grid gap-8">
+                <style>
+                    .frontgrid {
+                        display: grid;
+                        gap: 6px;
+                        max-width: 780px;
+                        margin: 8px auto;
+                    }
+                        .frontgrid > div {
+                            padding: 10px 28px 8px 20px;
+                            display: flex;
+                            gap: 20px;
+                            align-items: center;
+                            margin-inline: auto;
+                            max-width: 600px;
+                            width: calc(100% - 28px - 20px);
+                        }
+                        .frontgrid .youtube-box { border-left: 2px solid light-dark(#f00,#792d2d); }
+                        .frontgrid .substack-box { border-left: 2px solid light-dark(#f80,#825b2e); }
+                        .frontgrid .twitter-box { border-left: 2px solid light-dark(#444,#797979); }
+                        .frontgrid .discord-box { border-left: 2px solid light-dark(#6778ba,#3b456c); }
+                        .frontgrid .tumblr-box { border-left: 2px solid light-dark(#405782,#263759); }
+                            .frontgrid .big-icon .inline-icon { margin: 0; width: 25px; }
+                    
+                </style>
+                <div class="frontgrid">
+                    <div class="youtube-box"><div class="label-external big-icon"><span class="inline-icon youtube-logo"></span></div><div class="auto-format">I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.</div></div>
+                    <div class="twitter-box"><div class="label-external big-icon"><span class="inline-icon twitter-logo"></span></div><div class="auto-format">I tweet at [@irisembury](https://x.com/irisembury).</div></div>
+                    <div class="discord-box"><div class="label-external big-icon"><span class="inline-icon discord-logo"></span></div><div class="auto-format">I have a public [Discord server](/discord/index.html) you could join. If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.</div></div>
+                    <div class="substack-box"><div class="label-external big-icon"><span class="inline-icon substack-logo"></span></div><div class="auto-format">I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).</div></div>
+                    <div class="tumblr-box"><div class="label-external big-icon"><span class="inline-icon tumblr-logo"></span></div><div class="auto-format">I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="text-directory">
+            <div>
+                <div style="display:grid; gap:8px; color:var(--grey-7,#777)">
                     <div><a href="page/public-record">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure’s statements with full receipts</div>
                     <div><a href="page/destiny-lawsuit">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; currently compiling info about this</div>
                 </div>
@@ -89,7 +125,7 @@
                 <div class="page-list"></div>
             </div>
         </div>
-        <div class="videos">
+        <div class="video-directory">
             <div class="text-panel auto-format" style="max-width: 800px;">
                 For a more complete list, check my uploads tab on [YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos).
                 Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
@@ -134,11 +170,11 @@ window.addEventListener('load', function() {
     
     const tabParam = new URLSearchParams(window.location.search).get('tab');
     if (tabParam) {
-        if (['text','articles','text-docs'].includes(tabParam)) {
-            document.querySelector('.main-layout.tab-buttons .text-docs').click();
+        if (['text','articles','text-directory'].includes(tabParam)) {
+            document.querySelector('.main-layout.tab-buttons .text-directory').click();
         }
-        else if (['videos','video'].includes(tabParam)) {
-            document.querySelector('.main-layout.tab-buttons .videos').click();
+        else if (['videos','video','video-directory'].includes(tabParam)) {
+            document.querySelector('.main-layout.tab-buttons .video-directory').click();
         }
         else document.querySelector('.tab-buttons ' + tabParam)?.click();
         window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);

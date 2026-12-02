@@ -142,6 +142,8 @@ However, I frequently skip all this and only download sections when I'm archivin
 
     > yt-dlp --download-sections "*1:22:33-4:55:66" -f "bv*[height<=720][fps<=30][vcodec^=avc1]+ba[acodec!^=opus]/b[height<=720][fps<=30][vcodec^=avc1]" "DESIRED_VIDEO_URL_HERE" --merge-output-format mp4 -o "G:\archive\public-record\%(title)s.%(ext)s" --force-keyframes-at-cuts
 
+Depending on the upload, sometimes YouTube videos are only available in 720p at 60fps, and the fps<=30 condition will thus bump you down to a lower resolution, possibly as low as 640x360. So I pay attention for that and remove the fps filter if it's an issue, since I'd rather have 720p@60fps than drop to 360p.
+
 --
 
 </main><script src="../../assets/txt.js"></script></body></html>
