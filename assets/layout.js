@@ -2,6 +2,45 @@
 let tocElement = null,canTocUpdate = true, tocLastHeading = 0,rowsInToc = [],pageHeadings = [],loadToc = false,pageLinks = [];
 const HTML = document.documentElement, siteIcons = { 'youtube.com':'youtube-logo', 'youtu.be':'youtube-logo', 'twitch.tv':'twitch-logo', 'bsky.app':'bluesky-logo', 'x.com':'twitter-logo', 'twitter.com':'twitter-logo', 'facebook.com':'facebook-logo', 'substack.com':'substack-logo', 'instagram.com':'instagram-logo', 'reddit.com':'reddit-logo', 'medium.com':'medium-logo', 'wikipedia.org':'wikipedia-logo', 'patreon.com':'patreon-logo', 'tumblr.com':'tumblr-logo', 'discord.gg':'discord-logo', 'discord.com':'discord-logo' }, KEYWORDS = { cpp: "alignas alignof and and_eq asm auto bitand bitor bool break case catch char char16_t char32_t char8_t class co_await co_return co_yield compl concept const const_cast consteval constexpr constinit continue decltype default delete do double dynamic_cast else enum explicit export extern false final float for friend goto if inline int import long module mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq", cs: "abstract add alias allows and args as ascending async await base bool break by byte case catch char checked class const continue decimal default delegate descending do double dynamic else enum equals event explicit extension extern false field file finally fixed float for foreach from get global goto group if implicit in init int interface internal into is join let lock long managed nameof namespace new nint not notnull nuint null object on operator or orderby out override params partial partial private protected public readonly record ref remove required return sbyte scoped sealed select set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unmanaged unmanaged unsafe ushort using value var virtual void volatile when where where while with yield", java: "String abstract continue for new switch assert default goto package synchronized boolean do if private this break double implements protected throw byte else import public throws case enum instanceof return transient catch extends int short try char final interface static void class finally long strictfp volatile const float native super while", js: "await break case catch class const constructor continue debugger default delete do else enum export extends false finally for function if import in instanceof let new null return super switch this throw true try typeof var void while with yield implements interface package private protected public static setInterval" }
 
+function lineFormat(ele) {
+    let fdata = (ele instanceof HTMLElement) ? ele.innerHTML : ele;
+    fdata = fdata.split("\n").map(l => l.trim()).filter(l => l).map(
+        line => {
+            if (line.startsWith('<')) { return line; }
+            if (/^\.[^\. \\]/.test(line)) { return `<p class='fine'>${ autoFormat(line.substring(1).trimStart()) }</p>`; }
+            if (line.startsWith('# ')) { return `<h3>${ autoFormat(line.substring(1).trimStart()) }</h3>`; }
+            if (line.startsWith('- ') || line.startsWith('* ')) { return `<ul><li>${ autoFormat(line.substring(1).trimStart()) }</li></ul>`; }
+            return `<p>${ autoFormat(line) }</p>`
+        }
+    ).join('').replaceAll('</ul><ul>','');
+    
+    if (ele instanceof HTMLElement) {
+        ele.classList.remove('auto-format');
+        ele.innerHTML = fdata;
+        if (ele.classList.length == 0) { ele.removeAttribute("class"); }
+    }
+    return fdata;
+}
+function lineFormat2(ele) {
+    let fdata = (ele instanceof HTMLElement) ? ele.innerHTML : ele;
+    
+    fdata = fdata.split("\n").map(l => l.trim()).filter(l => l).map(
+        line => {
+            line = line.replace(/  /g, '&nbsp;&nbsp;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+            return `<p>${ line }</p>`
+        }
+    ).join('').replaceAll('</ul><ul>','');
+    
+    if (ele instanceof HTMLElement) {
+        ele.classList.remove('auto-format');
+        ele.innerHTML = fdata;
+        if (ele.classList.length == 0) { ele.removeAttribute("class"); }
+    }
+    else {
+        return fdata;
+    }
+}
+
 function init() {
     setTimeout(() => { HTML.style.removeProperty("opacity"); HTML.classList.add("animate"); }, 250);
     
@@ -10,30 +49,8 @@ function init() {
     setupLightswitch();
     tocSetup();
     
-    Array.from(document.querySelectorAll(".auto-format")).forEach(a => {
-        a.innerHTML = a.innerHTML.split("\n").map(l => l.trim()).filter(l => l).map(
-            line => {
-                if (line.startsWith('<')) { return line; }
-                if (/^\.[^\. \\]/.test(line)) { return `<p class='fine'>${ autoFormat(line.substring(1).trimStart()) }</p>`; }
-                if (line.startsWith('# ')) { return `<h3>${ autoFormat(line.substring(1).trimStart()) }</h3>`; }
-                if (line.startsWith('- ') || line.startsWith('* ')) { return `<ul><li>${ autoFormat(line.substring(1).trimStart()) }</li></ul>`; }
-                return `<p>${ autoFormat(line) }</p>`
-            }
-        ).join('').replaceAll('</ul><ul>','');
-        a.classList.remove("auto-format"); if (a.classList.length == 0) { a.removeAttribute("class"); }
-    });
-    
-    Array.from(document.querySelectorAll(".auto-format-2")).forEach(a => {
-        a.innerHTML = a.innerHTML.split("\n").filter(l => l).map(
-            line => {
-                line = line.replace(/  /g, '&nbsp;&nbsp;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
-                return `<p>${ line }</p>`
-            }
-        ).join('');
-        a.classList.remove("auto-format-2");
-        if (a.classList.length == 0) { a.removeAttribute("class"); }
-    });
-    
+    Array.from(document.querySelectorAll(".auto-format")).forEach(a => lineFormat(a));
+    Array.from(document.querySelectorAll(".auto-format2")).forEach(a => lineFormat2(a));
     Array.from(document.querySelectorAll(".seconds")).forEach(a => a.innerHTML = unwrapSeconds(a.innerHTML));
     Array.from(document.querySelectorAll(".age-from")).forEach(a => a.innerHTML = `<span title="Update to date based on birthday: ${ a.innerHTML }">${ ageFromISO(a.innerHTML) }</span>`);
     Array.from(document.querySelectorAll(".current-year")).forEach(a => a.innerHTML = new Date().getFullYear());

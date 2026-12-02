@@ -40,26 +40,26 @@
     
     /* ---- site-front tab ---- */
     
-        .frontgrid {
+        .widegrid {
             display: grid;
             gap: 12px;
             max-width: 780px;
             margin: 8px auto;
         }
-            .frontgrid > div {
+            .widegrid > div {
                 padding: 13px 20px 11px;
                 background-color: var(--grey-f,whitesmoke);
                 display: flex;
                 gap: 20px;
                 align-items: center;
             }
-            .frontgrid p + p { margin-top: 2px; }
-            .frontgrid .youtube-box { border-left: 2px solid light-dark(#f00,#792d2d); }
-            .frontgrid .substack-box { border-left: 2px solid light-dark(#f80,#825b2e); }
-            .frontgrid .twitter-box { border-left: 2px solid light-dark(#444,#797979); }
-            .frontgrid .discord-box { border-left: 2px solid light-dark(#6778ba,#3b456c); }
-            .frontgrid .tumblr-box { border-left: 2px solid light-dark(#405782,#263759); }
-                .frontgrid .big-icon .inline-icon { margin: 0; width: 25px; }
+            .widegrid p + p { margin-top: 2px; }
+            .widegrid .youtube-box { border-left: 2px solid ; }
+            .widegrid .substack-box { border-left: 2px solid ; }
+            .widegrid .twitter-box { border-left: 2px solid ; }
+            .widegrid .discord-box { border-left: 2px solid ; }
+            .widegrid .tumblr-box { border-left: 2px solid ; }
+                .widegrid .big-icon .inline-icon { margin: 0; width: 25px; }
     
     /* ---- text tab ---- */
         
@@ -80,7 +80,12 @@
     
     /* ---- video tab ---- */
         
-        .video-index-grid { display: grid; gap: 12px 16px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+        .video-index-grid {
+            display: grid; gap: 12px 24px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+            max-width: 754px;
+            width: 100%;
+            margin: 20px auto;
+        }
             .video-index-grid .video-figure { max-width: unset; width: 100%; margin-inline: auto; }
     
     
@@ -104,14 +109,12 @@
     <div class="tab-panels">
         <div class="site-front">
             <div>
-                <div class="frontgrid">
-                    <div class="youtube-box"><div class="label-external big-icon"><span class="inline-icon youtube-logo"></span></div><div class="auto-format">I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.</div></div>
-                    <div class="twitter-box"><div class="label-external big-icon"><span class="inline-icon twitter-logo"></span></div><div class="auto-format">I tweet at [@irisembury](https://x.com/irisembury).</div></div>
-                    <div class="discord-box"><div class="label-external big-icon"><span class="inline-icon discord-logo"></span></div><div class="auto-format">
-                    I have a public [Discord server](/discord/index.html) you could join.
-                    .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.</div></div>
-                    <div class="substack-box"><div class="label-external big-icon"><span class="inline-icon substack-logo"></span></div><div class="auto-format">I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).</div></div>
-                    <div class="tumblr-box"><div class="label-external big-icon"><span class="inline-icon tumblr-logo"></span></div><div class="auto-format">I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.</div></div>
+                <div class="widegrid">
+                    light-dark(#f00,#792d2d) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
+                    light-dark(#444,#797979) | twitter | I tweet at [@irisembury](https://x.com/irisembury).
+                    light-dark(#6778ba,#3b456c) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
+                    light-dark(#f80,#825b2e) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
+                    light-dark(#405782,#263759) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
                 </div>
             </div>
         </div>
@@ -130,7 +133,7 @@
                 For a more complete list, check my uploads tab on [YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos).
                 Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
             </div>
-            <div style="max-width:714px; width:100%; margin:20px auto;">
+            <div>
                 <div class="video-index-grid"></div>
             </div>
         </div>
@@ -142,9 +145,8 @@
 window.addEventListener('load', function() {
 
     /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
-                                      sets up tabs:                                   
+                                      tab set-up                                   
     */
-    
     function setTab(e) {
         const clickedTab = e.currentTarget;
         const clickedTabClass = Array.from(clickedTab.classList).filter(c => c != 'selected').join(' ');
@@ -156,16 +158,14 @@ window.addEventListener('load', function() {
         tab.innerHTML = `<div>${ tab.innerHTML }</div><div style="font-weight:700;visibility:hidden;height:0;">${ tab.innerHTML }</div>`;
         tab.addEventListener('click', setTab);
     })
-    
     if (localStorage.getItem("main-tab") != null) {
         document.querySelector('.main-layout.tab-buttons .' + localStorage.getItem("main-tab"))?.click();
     }
     else {
         document.querySelector(".main-layout.tab-buttons")?.firstElementChild.click();
     }
-
     /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
-                            handle ?tab=something in address:                         
+                                  handle tab query string                             
     */
     
     const tabParam = new URLSearchParams(window.location.search).get('tab');
@@ -184,6 +184,22 @@ window.addEventListener('load', function() {
                                     sort stuff by date                                
     */
     
+    let fgrid = document.querySelector('.widegrid');
+    if (fgrid) {
+        fgrid.innerHTML = fgrid.innerHTML.split('\n').map(n => n.trim()).filter(n => n).map(
+            row => {
+                row = row.replaceAll('\\|', '&verbar;').split('|').map(c => c.trim());
+                if (row.length != 3) { return ''; }
+                console.log(row)
+                return `<div style="border-left: 2px solid ${ row[0] }"><div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div><div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div></div>`;
+            }
+        ).join('')
+    }
+    
+    
+    /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
+                                         text tab                                     
+    */
     const pageList = `
         abortion | The case for abortion | 2026-02-18
         afd-victory-2026 | On AfD's victory in Saxony-Anhalt | 2026-09-08
@@ -235,6 +251,10 @@ window.addEventListener('load', function() {
     
     document.querySelector('.page-list')?.insertAdjacentHTML('beforeend', pageList);
     
+    /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
+                                         video tab                                    
+    */
+    
     const videoList = `
         title:Toronto mayoral race (Olivia Chow) | date:2026-10-28 | src:youtube:gFBtpeRY0LM | thumb:gFBtpeRY0LM.jpg | length:17:18
         title:Destiny versus Finkelstein | date:2026-10-20 | src:youtube:2jY-wfdKkyw,patreon:172891823 | thumb:172891823.jpg | length:44:24
@@ -277,6 +297,7 @@ window.addEventListener('load', function() {
     document.querySelector('.video-index-grid')?.insertAdjacentHTML('beforeend', videoList);
     
     /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- */
+    
 })
 
 </script></div></body></html>
