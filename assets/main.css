@@ -23,7 +23,7 @@
         --grey-c: light-dark(#c0c0c0, hsl(230, 5%, 21%));
         --grey-d: light-dark(#d7d9db, #202224);
         --grey-e: light-dark(#e8e9ea, #1c1d1f);
-        --grey-f: light-dark(#f3f4f5, #151617);
+        --grey-f: light-dark(#f2f3f4, #151617);
         --content-bg: light-dark(#fafafa, hsl(230, 5%, 8%));
         --page-bg: var(--content-bg);
         --white: light-dark(hsl(0, 0%, 100%), hsl(230, 7%, 7%));

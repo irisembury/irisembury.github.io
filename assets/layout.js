@@ -14,7 +14,7 @@ function init() {
         a.innerHTML = a.innerHTML.split("\n").map(l => l.trim()).filter(l => l).map(
             line => {
                 if (line.startsWith('<')) { return line; }
-                if (/^\.[^\. \\]/.test(line)) { return `<div class='fine'><p>${ autoFormat(line.substring(1).trimStart()) }</p></div>`; }
+                if (/^\.[^\. \\]/.test(line)) { return `<p class='fine'>${ autoFormat(line.substring(1).trimStart()) }</p>`; }
                 if (line.startsWith('# ')) { return `<h3>${ autoFormat(line.substring(1).trimStart()) }</h3>`; }
                 if (line.startsWith('- ') || line.startsWith('* ')) { return `<ul><li>${ autoFormat(line.substring(1).trimStart()) }</li></ul>`; }
                 return `<p>${ autoFormat(line) }</p>`
