@@ -42,24 +42,20 @@
     
         .widegrid {
             display: grid;
-            gap: 12px;
+            gap: 7px;
             max-width: 780px;
             margin: 8px auto;
         }
             .widegrid > div {
-                padding: 13px 20px 11px;
-                background-color: var(--grey-f,whitesmoke);
+                padding: 14px 20px 12px;
                 display: flex;
                 gap: 20px;
                 align-items: center;
+                border: 1px solid var(--grey-e,#eee);
+                background-color: light-dark(#fff, #171819);
             }
             .widegrid p + p { margin-top: 2px; }
-            .widegrid .youtube-box { border-left: 2px solid ; }
-            .widegrid .substack-box { border-left: 2px solid ; }
-            .widegrid .twitter-box { border-left: 2px solid ; }
-            .widegrid .discord-box { border-left: 2px solid ; }
-            .widegrid .tumblr-box { border-left: 2px solid ; }
-                .widegrid .big-icon .inline-icon { margin: 0; width: 25px; }
+            .widegrid .big-icon .inline-icon { margin: 0; width: 25px; }
     
     /* ---- text tab ---- */
         
@@ -92,15 +88,6 @@
     .links-panel { display: flex; gap: 10px 14px; flex-wrap: wrap; margin-top: 7px; }
         .links-panel .inline-icon { border-radius: 23% !important; width: 38px; margin: 0; display: block; }
     
-    :root {
-        --yt-red: light-dark(#f00,#792d2d);
-        --twt-blk: light-dark(#444,#797979);
-        --ds-blrp: light-dark(#6778ba,#3b456c);
-        --sb-orng: light-dark(#f80,#825b2e);
-        --tmblr-b: light-dark(#405782,#263759);
-    }
-    
-    
     </style>
 </head>
 <body>
@@ -116,11 +103,12 @@
         <div class="site-front">
             <div>
                 <div class="widegrid">
-                    var(--yt-red) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
-                    var(--twt-blk)  | twitter | I tweet at [@irisembury](https://x.com/irisembury).
-                    var(--ds-blrp) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
-                    var(--sb-orng)  | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                    var(--tmblr-b) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
+                    light-dark(#f00,#7b2626) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
+                    light-dark(#444,#888)  | twitter | I tweet at [@irisembury](https://x.com/irisembury).
+                    light-dark(#67b,#274e73) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
+                    light-dark(#f80,#852)  | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
+                    light-dark(#458,#304060) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
+                    light-dark(#444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://irisembury.patreon.com). - 
                 </div>
             </div>
         </div>
@@ -197,7 +185,7 @@ window.addEventListener('load', function() {
                 row = row.replaceAll('\\|', '&verbar;').split('|').map(c => c.trim());
                 if (row.length != 3) { return ''; }
                 console.log(row)
-                return `<div style="border-left: 2px solid ${ row[0] }"><div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div><div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div></div>`;
+                return `<div style="border-left: 3px solid ${ row[0] }"><div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div><div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div></div>`;
             }
         ).join('')
     }
