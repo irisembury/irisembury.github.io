@@ -92,7 +92,13 @@
     .links-panel { display: flex; gap: 10px 14px; flex-wrap: wrap; margin-top: 7px; }
         .links-panel .inline-icon { border-radius: 23% !important; width: 38px; margin: 0; display: block; }
     
-    
+    :root {
+        --yt-red: light-dark(#f00,#792d2d);
+        --twt-blk: light-dark(#444,#797979);
+        --ds-blrp: light-dark(#6778ba,#3b456c);
+        --sb-orng: light-dark(#f80,#825b2e);
+        --tmblr-b: light-dark(#405782,#263759);
+    }
     
     
     </style>
@@ -110,11 +116,11 @@
         <div class="site-front">
             <div>
                 <div class="widegrid">
-                    light-dark(#f00,#792d2d) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
-                    light-dark(#444,#797979) | twitter | I tweet at [@irisembury](https://x.com/irisembury).
-                    light-dark(#6778ba,#3b456c) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
-                    light-dark(#f80,#825b2e) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                    light-dark(#405782,#263759) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
+                    var(--yt-red) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
+                    var(--twt-blk)  | twitter | I tweet at [@irisembury](https://x.com/irisembury).
+                    var(--ds-blrp) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
+                    var(--sb-orng)  | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
+                    var(--tmblr-b) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
                 </div>
             </div>
         </div>
