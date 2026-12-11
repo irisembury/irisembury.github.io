@@ -7,7 +7,7 @@ function lineFormat(ele) {
     fdata = fdata.split("\n").map(l => l.trim()).filter(l => l).map(
         line => {
             if (line.startsWith('<')) { return line; }
-            if (/^\.[^\. \\]/.test(line)) { return `<p class='fine'>${ autoFormat(line.substring(1).trimStart()) }</p>`; }
+            if (line.startsWith(".") && !line.startsWith("..")) { return `<p class='fine'>${ autoFormat(line.substring(1).trimStart()) }</p>`; }
             if (line.startsWith('# ')) { return `<h3>${ autoFormat(line.substring(1).trimStart()) }</h3>`; }
             if (line.startsWith('- ') || line.startsWith('* ')) { return `<ul><li>${ autoFormat(line.substring(1).trimStart()) }</li></ul>`; }
             return `<p>${ autoFormat(line) }</p>`
@@ -50,7 +50,7 @@ function init() {
     tocSetup();
     
     Array.from(document.querySelectorAll(".auto-format")).forEach(a => lineFormat(a));
-    Array.from(document.querySelectorAll(".auto-format2")).forEach(a => lineFormat2(a));
+    Array.from(document.querySelectorAll(".auto-format-2")).forEach(a => lineFormat2(a));
     Array.from(document.querySelectorAll(".seconds")).forEach(a => a.innerHTML = unwrapSeconds(a.innerHTML));
     Array.from(document.querySelectorAll(".age-from")).forEach(a => a.innerHTML = `<span title="Update to date based on birthday: ${ a.innerHTML }">${ ageFromISO(a.innerHTML) }</span>`);
     Array.from(document.querySelectorAll(".current-year")).forEach(a => a.innerHTML = new Date().getFullYear());
@@ -182,30 +182,29 @@ function linkReplace(chunk) {
     });
     return chunk;
 }
-function unwrapSeconds(vSQuery) {
-    vSQuery = parseInt(vSQuery);
-    if (!isNaN(vSQuery)) {
-        let seconds = vSQuery % 60; // remainder
-        if ((seconds + "").length == 1) {
-            seconds = '0' + seconds; // e.g. 8 -> 08
-        }
-        if (vSQuery < 60) { // e.g. 08 -> 0:08, 40 -> 0:40
-            return '0:' + seconds;
-        }
-        vSQuery -= (vSQuery % 60); // remove remainder seconds
-        vSQuery /= 60; // convert from seconds to minutes
-        let minutes = vSQuery % 60; // remove minutes above 60
-        if (vSQuery < 60) {
-            return minutes + ':' + seconds;
-        }
-        if ((minutes + "").length == 1) {
-            minutes = '0' + minutes;
-        }
-        vSQuery -= (vSQuery % 60); // remove remainder minutes
-        let hours = vSQuery / 60; // convert from minutes to hours
-        return hours + ':' + minutes + ':' + seconds;
+function unwrapSeconds(secArg) {
+    let secQ = parseInt(secArg);
+    if (isNaN(secQ)) return secArg;
+    
+    let seconds = secQ % 60; // remainder
+    if ((seconds + "").length == 1) {
+        seconds = '0' + seconds; // e.g. 8 -> 08
     }
-    return vSQuery;
+    if (secQ < 60) { // e.g. 08 -> 0:08, 40 -> 0:40
+        return '0:' + seconds;
+    }
+    secQ -= (secQ % 60); // remove remainder seconds
+    secQ /= 60; // convert from seconds to minutes
+    let minutes = secQ % 60; // remove minutes above 60
+    if (secQ < 60) {
+        return minutes + ':' + seconds;
+    }
+    if ((minutes + "").length == 1) {
+        minutes = '0' + minutes;
+    }
+    secQ -= (secQ % 60); // remove remainder minutes
+    let hours = secQ / 60; // convert from minutes to hours
+    return hours + ':' + minutes + ':' + seconds;
 }
 function ageFromISO(argDate) {
     argDate = argDate.replace(/\D/g, "");
@@ -276,7 +275,7 @@ function afAux(str_in) {
     //curly quotes, dashes
     if (str_in.indexOf("'") != -1 || str_in.indexOf('"') != -1) {
         str_in = str_in.replaceAll(/ '(\d{2}\D)/g, " &rsquo;$1")
-            .replaceAll(/ '(cause)/g, " &rsquo;$1")
+            .replaceAll(/ '(cause|Cause)/g, " &rsquo;$1")
             .replaceAll(/ '(em[,\.\? !])/g, " &rsquo;$1")
             .replaceAll(/(>|^| |\()'/g, "$1&lsquo;")
             .replaceAll(/(\*|>|-)'(\w)/g, "$1&lsquo;$2")
@@ -658,7 +657,7 @@ function autoTable(chunk) {
                                 /* ---- Paragraph: ---- */
                                 else {
                                     
-                                    if (/^\.[^\. \\]/.test(tableCell[i])) {
+                                    if (tableCell[i].startsWith(".") && !tableCell[i].startsWith("..")) {
                                         tableCell[i] = `<p class="fine">${ autoFormat(tableCell[i].substring(1).trimStart()) }</p>`;
                                     }
                                     else {
@@ -694,7 +693,7 @@ function autoList(chunk, isFine_ = false) {
             li = autoFormat(li);
             if (liType =='none') {
                 if (li.startsWith("#")) { li = '<blockquote class="auto-indent"><div class="text-block">' + li.slice(1).trimStart() + '</div></blockquote>\n' }
-                if (/^\.[^\. \\]/.test(li)) { li = '<div class="fine">' + li.slice(1).trimStart() + '</div>\n' }
+                if (li.startsWith(".") && !startsWith("..")) { li = '<div class="fine">' + li.slice(1).trimStart() + '</div>\n' }
                 else { li = '<div class="text-block">' + li + '</div>\n'; }
             } else { li = '<li class="text-block">' + li + '</li>' };
             li = " ".repeat(indent * 4) + li;
@@ -725,7 +724,7 @@ function autoIndent(chunk) {
             else if (line.startsWith("---")) {
                 line = '<p class="attribution">' + line + '</p>';
             }
-            else if (/^\.[^\. \\]/.test(line)) {
+            else if (line.startsWith(".") && !line.startsWith("..")) {
                 line = '<p class="fine">' + line.substring(1).trimStart() + '</p>';
             }
             else {
@@ -897,7 +896,7 @@ function interpreter(argValue) {
         if (chunk.startsWith("!codeblock")) { return codeblock(chunk) ; }
         if (chunk.startsWith("!table")) { return autoTable(chunk); }
         if (chunk.startsWith("    ")) { return autoIndent(chunk); }
-        let isFine = /^\.[^\. \\]/.test(chunk);
+        let isFine = (chunk.startsWith(".") && !chunk.startsWith(".."));
         if (isFine) { chunk = chunk.slice(1).trimStart(); }
         if (chunk.startsWith("!list")) { chunk = autoList(chunk.substring(chunk.indexOf('\n') + 1)); }
         if (chunk.startsWith("-- ")) {

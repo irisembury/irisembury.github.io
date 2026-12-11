@@ -18,8 +18,8 @@
         .text-panel li { margin-top: 6px; }
         .text-panel h3 { font-family: inherit; font-size: inherit; }
     
-    .tab-buttons { color: var(--grey-8,grey); font: 400 16px/1 Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); padding: 0 18px; display: flex; flex-wrap: wrap; text-align: center; }
-        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 7px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+    .tab-buttons { color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); padding: 0 18px; display: flex; flex-wrap: wrap; text-align: center; }
+        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 8px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
         .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,#777); }
         .tab-buttons > div.selected {
             color: var(--grey-3,#333);
@@ -34,28 +34,30 @@
     
     .tab-panels { font: 17px/23px Roboto,sans-serif; }
         .tab-panels .fine { font: 15px/19px Roboto,sans-serif; }
-        .tab-panels > div { padding: 10px 18px; gap: 20px; }
+        .tab-panels > div { padding: 10px 18px; display: grid; gap: 10px; }
         .tab-panels > div:not(.selected) { display: none; }
     
     
     /* ---- site-front tab ---- */
     
-        .widegrid {
+        .widelinks {
             display: grid;
-            gap: 7px;
+            gap: 12px;
             max-width: 780px;
             margin: 8px auto;
         }
-            .widegrid > div {
-                padding: 14px 20px 12px;
+            .widelinks > div {
+                padding: 12px 20px 10px;
                 display: flex;
                 gap: 20px;
                 align-items: center;
-                border: 1px solid var(--grey-e,#eee);
+                border-left: none;
                 background-color: light-dark(#fff, #171819);
+                border: 1px solid var(--grey-d,#ddd);
+                border-left: none;
             }
-            .widegrid p + p { margin-top: 2px; }
-            .widegrid .big-icon .inline-icon { margin: 0; width: 25px; }
+            .widelinks p + p { margin-top: 2px; }
+            .widelinks .big-icon .inline-icon { margin: 0; width: 25px; }
     
     /* ---- text tab ---- */
         
@@ -77,13 +79,23 @@
     /* ---- video tab ---- */
         
         .video-index-grid {
-            display: grid; gap: 12px 24px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+            display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
             max-width: 754px;
             width: 100%;
-            margin: 20px auto;
+            margin: 10px auto;
         }
-            .video-index-grid .video-figure { max-width: unset; width: 100%; margin-inline: auto; }
-    
+        
+            .video-figure { max-width: 180px; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 5px; background-color: light-dark(#fff, #191a1b); box-shadow: 0 0 8px light-dark(#ddd,#0000); }
+                .video-figure .img-box { cursor: pointer; filter: grayscale(0.1); }
+                    .video-figure .img-box a { display: block; }
+                    .video-figure .img-box a:hover { text-decoration: none; }
+                        .video-figure .img-box a .img { border-radius: 4px; box-sizing: border-box; background-size: cover; display: flex; align-items: flex-end; justify-content: flex-end; background-position: center; aspect-ratio: 16 / 9; background-repeat: no-repeat; border: 1px solid light-dark(#868686, #292929); }
+                        .video-figure .img-box a .img:hover { filter: brightness(1.1) grayscale(0); }
+                            .video-figure .img-box a .img .timecard { margin: 0 2px 2px 0; font: 13px/1 Rubik,system-ui; border-radius: 3px; color: #ccc; background-color: #0009; padding: 2px 3px; }
+                .video-figure figcaption { text-align: left; font: 17px/21px Roboto,Arial,sans-serif; display: grid; gap: 2px; padding: 4px 6px; box-sizing: border-box; }
+                    .video-figure figcaption .video-title { }
+                    .video-figure figcaption .video-date { color: var(--grey-6,#666); white-space: nowrap; }
+
     
     .links-panel { display: flex; gap: 10px 14px; flex-wrap: wrap; margin-top: 7px; }
         .links-panel .inline-icon { border-radius: 23% !important; width: 38px; margin: 0; display: block; }
@@ -95,28 +107,27 @@
 <div id="page">
 <div>
     <div class="main-layout tab-buttons">
-        <div class="site-front">Links</div>
-        <div class="text-directory">Text</div>
+        <div class="site-front">My links</div>
         <div class="video-directory">Videos</div>
+        <div class="text-directory">Text files</div>
     </div>
     <div class="tab-panels">
         <div class="site-front">
-            <div>
-                <div class="widegrid">
-                    light-dark(#f00,#7b2626) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
-                    light-dark(#444,#888)  | twitter | I tweet at [@irisembury](https://x.com/irisembury).
-                    light-dark(#67b,#274e73) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server.
-                    light-dark(#f80,#852)  | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                    light-dark(#458,#304060) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
-                    light-dark(#444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://irisembury.patreon.com). - 
-                </div>
+            <div class="widelinks">
+                light-dark(#ff0000,#7b2626) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
+                light-dark(#6677bb,#414f86) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
+                light-dark(#444444,#888888) | twitter | I tweet at [@irisembury](https://x.com/irisembury).
+                light-dark(#ff8800,#8f5125) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
+                light-dark(#4f5588,#2f4263) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
+                light-dark(#444444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://irisembury.patreon.com).
+                light-dark(#222,#999) | medium | I mirror some text posts on [Medium](https://medium.com/@irisembury).
             </div>
         </div>
         <div class="text-directory">
-            <div>
-                <div style="display:grid; gap:8px; color:var(--grey-7,#777)">
-                    <div><a href="page/public-record">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure’s statements with full receipts</div>
-                    <div><a href="page/destiny-lawsuit">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; currently compiling info about this</div>
+            <div style="max-width: 750px;margin-inline: auto;">
+                <div style="display:grid; gap:8px;">
+                    <div><a href="page/public-record/index.html">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure&rsquo;s statements with full receipts</div>
+                    <div><a href="page/destiny-lawsuit/index.html">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; compiling info about this recently</div>
                 </div>
                 <hr>
                 <div class="page-list"></div>
@@ -178,14 +189,18 @@ window.addEventListener('load', function() {
                                     sort stuff by date                                
     */
     
-    let fgrid = document.querySelector('.widegrid');
+    let fgrid = document.querySelector('.widelinks');
     if (fgrid) {
         fgrid.innerHTML = fgrid.innerHTML.split('\n').map(n => n.trim()).filter(n => n).map(
             row => {
                 row = row.replaceAll('\\|', '&verbar;').split('|').map(c => c.trim());
                 if (row.length != 3) { return ''; }
-                console.log(row)
-                return `<div style="border-left: 3px solid ${ row[0] }"><div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div><div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div></div>`;
+                return `
+                    <div class="" style="border-left: 3px solid ${ row[0] }">
+                        <div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div>
+                        <div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div>
+                    </div>
+                    `;
             }
         ).join('')
     }

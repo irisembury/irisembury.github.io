@@ -5,23 +5,21 @@
         body {
             margin: 0;
             overflow: hidden;
-            color: #858789;
-            background-color: #0f1216;
+            color: #fff5;
             font: 16px/1 system-ui;
+            white-space: nowrap;
         }
         main {
             display: flex;
-            gap: 1em;
+            gap: 5px;
             padding: 12px;
-            justify-content: space-between;
             align-items: center;
+            background-color: #0e0f11;
         }
-        
         </style>
     </head>
     <body>
         <main>
-            <div>@irisembury | irisembury.com</div>
             <div id="clock"></div>
         </main>
         <script>
@@ -32,7 +30,7 @@
                 const day = String(now.getDate()).padStart(2, '0');
                 const hours = String(now.getHours()).padStart(2, '0');
                 const minutes = String(now.getMinutes()).padStart(2, '0');
-                document.getElementById('clock').innerText = `${year}/${month}/${day}, ${hours}:${minutes}`;
+                document.getElementById('clock').innerText = `${year}-${month}-${day}, ${hours}:${minutes}`;
             }
             setInterval(updateClock, 60000);
             updateClock();
