@@ -24,7 +24,7 @@ function lineFormat(ele) {
 function lineFormat2(ele) {
     let fdata = (ele instanceof HTMLElement) ? ele.innerHTML : ele;
     
-    fdata = fdata.split("\n").map(l => l.trim()).filter(l => l).map(
+    fdata = fdata.split("\n").filter(l => l).map(
         line => {
             line = line.replace(/  /g, '&nbsp;&nbsp;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
             return `<p>${ line }</p>`
