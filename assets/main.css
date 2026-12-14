@@ -61,9 +61,10 @@
 
     ::selection { background-color: light-dark(#fe9,#31373d); color: light-dark(#0a0a0a,#e1e1e1); }
 
-    .page-header { border-bottom: 19px solid light-dark(#bbb,#1a1b1c); background-color: light-dark(#13171a,#08080b); position: relative; display: flex; align-items: center; justify-content: center; padding: 12px; }
-        .header__name { font-size: 0; width: 300px; height: 85px; display: block; background-size: contain; background-position: center; background-repeat: no-repeat; background-image: url(h_ne2.png); }
-        .header__name:hover { filter: drop-shadow(0 0 6px #999); }
+    .page-header { border-bottom: 19px solid light-dark(#bbb,#1a1b1c); background-color: light-dark(#13171a,#08080b); position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 11px 8px; }
+        .header__namebox { width: var(--main-width); }
+            .header__name { padding: 0px 8px; color: white; font-size: 30px; }
+            .header__name:hover { filter: drop-shadow(0 0 6px #999); }
         .gear { position: fixed; right: 9px; top: 6px; width: 30px; height: 30px; padding: 4px; color: #777; cursor: pointer; opacity: 0.7; }
         .gear:hover { opacity: 1; }
     #page { position: relative; display: flex; justify-content: center; margin-inline: auto; width: 100%; }

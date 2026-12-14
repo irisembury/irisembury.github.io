@@ -61,14 +61,18 @@
     
     /* ---- text tab ---- */
         
+        .tab-panels .text-directory {
+            padding: 7px 2em;
+        }
+        .tab-panels .text-directory hr {
+            margin: 8px 0;
+        }
         .page-list {
             display: grid;
             grid-template-columns: auto min-content;
             gap: 13px 10px;
-            margin-inline: auto;
             line-height: 1.25;
             align-items: center;
-            max-width: 750px;
             color: var(--grey-7,#777);
         }
             .page-list .col-1 { grid-column: 1; }
@@ -124,14 +128,12 @@
             </div>
         </div>
         <div class="text-directory">
-            <div style="max-width: 750px;margin-inline: auto;">
-                <div style="display:grid; gap:8px;">
-                    <div><a href="page/public-record/index.html">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure&rsquo;s statements with full receipts</div>
-                    <div><a href="page/destiny-lawsuit/index.html">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; compiling info about this recently</div>
-                </div>
-                <hr>
-                <div class="page-list"></div>
+            <div style="display:grid; gap:8px;">
+                <div><a href="page/public-record/index.html">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure&rsquo;s statements with full receipts</div>
+                <div><a href="page/destiny-lawsuit/index.html">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; compiling info about this recently</div>
             </div>
+            <hr>
+            <div class="page-list"></div>
         </div>
         <div class="video-directory">
             <div class="text-panel auto-format" style="max-width: 800px;">
