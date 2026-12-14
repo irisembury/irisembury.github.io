@@ -742,7 +742,7 @@ function autoHeading(chunk) {
         number = 4;
     }
     const tag = 'h' + number;
-    const id = heading.replaceAll(" ", "_").replaceAll("---", '\u2014').replaceAll("--", "\u2013").replace(/[\*<>]/g, "").replaceAll('?','');
+    const id = heading.replaceAll(" ", "_").replaceAll("---", '\u2014').replaceAll("--", "\u2013").replace(/[\*<>]/g, "").replaceAll('?','').replaceAll('.','');
     
     heading = autoFormat(heading);
     return `<${ tag } id="${ id }"${ number == 4 ? '' : ' class="for-toc"'}>${ heading }</${ tag }>`;
