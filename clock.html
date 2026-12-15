@@ -5,22 +5,23 @@
         body {
             margin: 0;
             overflow: hidden;
-            color: #fff5;
+            color: #fff8;
             font: 16px/1 system-ui;
             white-space: nowrap;
+            font-weight: 600;
         }
         main {
             display: flex;
             gap: 5px;
-            padding: 12px;
+            padding: 6px 12px;
             align-items: center;
-            background-color: #0e0f11;
+            justify-content: flex-end;
         }
         </style>
     </head>
     <body>
         <main>
-            <div id="clock"></div>
+            <div class="clock"></div>
         </main>
         <script>
             function updateClock() {
@@ -30,7 +31,7 @@
                 const day = String(now.getDate()).padStart(2, '0');
                 const hours = String(now.getHours()).padStart(2, '0');
                 const minutes = String(now.getMinutes()).padStart(2, '0');
-                document.getElementById('clock').innerText = `${year}-${month}-${day}, ${hours}:${minutes}`;
+                Array.from(document.querySelectorAll('.clock')).forEach(c => c.innerText = `${year}-${month}-${day}, ${hours}:${minutes}`);
             }
             setInterval(updateClock, 60000);
             updateClock();
