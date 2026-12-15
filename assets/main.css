@@ -27,8 +27,8 @@
         --content-bg: light-dark(#fafafa, hsl(230, 5%, 8%));
         --page-bg: var(--content-bg);
         --white: light-dark(hsl(0, 0%, 100%), hsl(230, 7%, 7%));
-        --link-color: light-dark(#0b4b9c,#7c9dc9);
-        --link-hover: light-dark(#0b739c,#71aab3);
+        --link-color: light-dark(#0b4b9c,#809dc2);
+        --link-hover: light-dark(#0b739c,#82adb1);
         --code-blue: light-dark(#4761af,#8da2d4);
         --code-orange: light-dark(#9c691b,#bd8b49);
         --code-purple: light-dark(#81519c,#9d77b1);
