@@ -93,7 +93,7 @@
             .menu.open ~ .toc-btn { border-color: light-dark(#adadad,#252525); }
             .toc-btn { display: none; width: 40px; height: 36px; border-radius: 3px; background-color: light-dark(#fff,#1D1D1F); border: 1px solid light-dark(#e8e8e8,#272727); color: light-dark(#333,#aaa); cursor: pointer; top: 12px; left: 13px; position: fixed; justify-content: center; align-items: center; z-index: 2; }
 
-        .article { font: 17px/1.6 'Georgia Pro Digits',Georgia,'Georgia Pro',Roboto,sans-serif; background-color: var(--content-bg); padding: 50px 40px; width: 100%; max-width: var(--main-width); }
+        .article { font: 17px/1.582353 Roboto,'Georgia Pro Digits',Georgia,'Georgia Pro',Roboto,sans-serif; background-color: var(--content-bg); padding: 50px 40px; width: 100%; max-width: var(--main-width); }
             .article .article__top { margin-bottom: 24px; display: grid; gap: 12px; }
             .article .article__top > * { margin: 0; }
                 .article .article__top h1 { margin-bottom: 10px; font: 800 italic 40px/1.1 Raleway,Roboto,sans-serif; color: light-dark(black,white); }
@@ -111,16 +111,16 @@
             .article__body > p { margin-top: 12px; }
             .article__body > p + .auto-list { margin-top: 10px; }
             .article p b, .article p strong { letter-spacing: var(--bold-spacing); }
-            .article h1 { font: 650 28px/1.3 'Work Sans',Roboto,sans-serif; margin-block: 26px 14px; clear: both; text-align: left; color: var(--grey-1,#111); }
-            .article h2 { font: 700 24px/1.3 'Work Sans',Roboto,sans-serif; margin-block: 1em 14px; clear: both; text-align: left; color: var(--grey-2,#222); }
-            .article h3 { font: 700 20px/1.3 'Work Sans',Roboto,sans-serif; margin-block: 1em 14px; clear: both; text-align: left; color: var(--grey-2,#222); }
+            .article h1 { font: 700 28px/1.3 Roboto,sans-serif; margin-block: 26px 14px; clear: both; text-align: left; color: var(--grey-1,#111); }
+            .article h2 { font: 900 24px/1.3 Roboto,sans-serif; margin-block: 1em 14px; clear: both; text-align: left; color: var(--grey-2,#222); }
+            .article h3 { font: 900 20px/1.3 Roboto,sans-serif; margin-block: 1em 14px; clear: both; text-align: left; color: var(--grey-2,#222); }
             .article h4 { font-size: 1em; font-family: Roboto,sans-serif; text-align: left; font-weight: 700; color: var(--grey-2,#222); }
             .article h5 .article h6 { display: none; }
             .article figcaption { text-align: center; font: 15px/1.3 Roboto,Arial,sans-serif; }
             .article figcaption strong { font-weight: 600; }
             .article .drop-cap::first-letter { float: left; font-size: 3em; padding: 0.15em 0.2em 0.1em }
             .article mark { background-color: #fff496; color: #2f2f2f; }
-            .auto-list { padding: 0 2em; font: inherit; }
+            .auto-list { padding: 0 2em; font: inherit; line-height: 1.471; }
             .auto-list + .auto-list { margin-top: 0; }
                 .auto-list li.text-block { margin-top: 0.355em;  }
                 .auto-list div.text-block { margin-top: 0.1875em;  }
@@ -203,7 +203,7 @@
             .article__footer a { text-decoration: none; }
             .article__footer a:hover { text-decoration: underline; }
 
-    .page-footer__main { margin-top: 2em; color: light-dark(#484b4e,#86898c); font: 15px/1.4 Roboto,sans-serif; display: grid; grid-template-columns: minmax(0px,var(--main-width)); justify-content: center; padding: 22px 18px 34px; gap: 14px; }
+    .page-footer__main { margin-top: 2em; color: light-dark(#484b4e,#8f9193); font: 15px/1.4 Roboto,sans-serif; display: grid; grid-template-columns: minmax(0px,var(--main-width)); justify-content: center; padding: 22px 18px 34px; gap: 14px; }
         .page-footer__main a { text-decoration: underline; text-underline-offset: 1px; }
         .page-footer__links {
             border-top: 1px solid var(--grey-c,silver);
@@ -218,7 +218,7 @@
                 .page-footer__links .icons .inline-icon { filter: grayscale(0.3); display: block; margin: 0; width: 42px; }
                 .page-footer__links .icons .patreon-logo { border-radius: 9px; }
                 .page-footer__links .icons .inline-icon:hover { opacity: 0.9; }
-        .page-footer__about { margin-top: 2em; color: light-dark(#808284,#505356); font-size: 13px; text-align: justify; }
+        .page-footer__about { margin-top: 2em; color: light-dark(#737577,#4e5052); font-size: 13px; text-align: justify; }
     
     
     .page-spacer { flex: 1 1 auto;
