@@ -5,15 +5,17 @@
         body {
             margin: 0;
             overflow: hidden;
-            color: #fff8;
-            font: 16px/1 system-ui;
+            color: #fff7;
             white-space: nowrap;
             font-weight: 400;
+            font: 16px/1 system-ui;
+            height: 40px;
         }
         main {
             display: flex;
             gap: 5px;
-            padding: 8px 12px;
+            padding: 0 11px;
+            height: 100%;
             align-items: center;
             justify-content: flex-end;
         }
@@ -21,9 +23,12 @@
     </head>
     <body>
         <main>
+            <div>irisembury.com</div>
+            <div>|</div>
             <div class="clock"></div>
         </main>
         <script>
+            const mo = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ]
             function updateClock() {
                 const now = new Date();
                 const year = now.getFullYear();
@@ -31,11 +36,14 @@
                 const day = String(now.getDate()).padStart(2, '0');
                 const hours = String(now.getHours()).padStart(2, '0');
                 const minutes = String(now.getMinutes()).padStart(2, '0');
-                Array.from(document.querySelectorAll('.clock')).forEach(c => c.innerText = `${year}-${month}-${day}, ${hours}:${minutes}`);
+                
+                const hours2 = now.getHours() % 12;
+                const mer = hours >= 12 ? "pm" : "am";
+                
+                Array.from(document.querySelectorAll('.clock')).forEach(c => c.innerText = `${year}-${month}-${day} (${mo[now.getMonth()]}) / ${hours}:${minutes} (${hours2}:${minutes}${mer})`);
             }
             setInterval(updateClock, 60000);
             updateClock();
         </script>
     </body>
 </html>
-

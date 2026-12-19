@@ -18,7 +18,7 @@
         .text-panel li { margin-top: 6px; }
         .text-panel h3 { font-family: inherit; font-size: inherit; }
     
-    .tab-buttons { color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); display: flex; flex-wrap: wrap; text-align: center; }
+    .tab-buttons { padding: 0 10px; color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); display: flex; flex-wrap: wrap; text-align: center; }
         .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 7px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
         .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,#777); }
         .tab-buttons > div.selected {
@@ -92,7 +92,7 @@
                         .video-figure .img-box a .img { border-radius: 4px; box-sizing: border-box; background-size: cover; display: flex; align-items: flex-end; justify-content: flex-end; background-position: center; aspect-ratio: 16 / 9; background-repeat: no-repeat; border: 1px solid light-dark(#868686, #292929); }
                         .video-figure .img-box a .img:hover { filter: brightness(1.1) grayscale(0); }
                             .video-figure .img-box a .img .timecard { margin: 0 2px 2px 0; font: 13px/1 Rubik,system-ui; border-radius: 3px; color: #ccc; background-color: #0009; padding: 2px 3px; }
-                .video-figure figcaption { text-align: left; font: 17px/21px Roboto,Arial,sans-serif; display: grid; gap: 2px; padding: 4px 6px; box-sizing: border-box; }
+                .video-figure figcaption { text-align: left; font: 17px/21px Roboto,Arial,sans-serif; display: grid; gap: 1px; padding: 4px 6px; box-sizing: border-box; }
                     .video-figure figcaption .video-title { }
                     .video-figure figcaption .video-date { color: var(--grey-6,#666); white-space: nowrap; }
 
@@ -119,7 +119,7 @@
                 light-dark(#444444,#888888) | twitter | I tweet at [@irisembury](https://x.com/irisembury).
                 light-dark(#ff8800,#8f5125) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
                 light-dark(#4f5588,#2f4263) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
-                light-dark(#444444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://irisembury.patreon.com).
+                light-dark(#444444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://patreon.com/cw/irisembury).
                 light-dark(#222,#999) | medium | I mirror some text posts on [Medium](https://medium.com/@irisembury).
             </div>
         </div>
@@ -263,7 +263,8 @@ window.addEventListener('load', function() {
     */
     
     const videoList = `
-        title:Parsing the flood (Trump's first 6 months) |date:2025-08-14 |src:youtube:ioHwixO5Ijk |thumb:ioHwixO5Ijk.jpg |length:49:52
+        title:Quebec Law 21 ('An Act respecting the laicity of the State') |src:youtube:-tYdXD5sEiE,patreon:178677359 |thumb:178677359-2.jpg |date:2026-12-18 |length:18:00
+        title:Liberals planted 'MCGA' buttons at CPC event |src:youtube:Ewi2O4Fc6N4 |date:2026-12-16 |length:8:14
         title:A video about livestreamers |date:2026-12-14 |src:youtube:2FGdIPHzesg |thumb:2FGdIPHzesg.jpg |length:1:15:36
         title:Toronto mayoral race (Olivia Chow) | date:2026-10-28 | src:youtube:gFBtpeRY0LM | thumb:gFBtpeRY0LM.jpg | length:17:18
         title:Destiny versus Finkelstein | date:2026-10-20 | src:youtube:2jY-wfdKkyw,patreon:172891823 | thumb:172891823.jpg | length:44:24
@@ -272,6 +273,7 @@ window.addEventListener('load', function() {
         title:Thoughts on Leftist YouTube | date:2026-09-25 | src:youtube:R_xfJqp3M4g,patreon:171931256 | length:1:17:57 | thumb:1719312562.jpg
         title:Medical Assistance in Dying (MAiD) | date:2026-09-16 | src:patreon:169696851,youtube:0n0edHbri5k | length:13:32 | thumb:1696968512.jpg
         title:Mark Carney | date:2026-08-18 | src:youtube:5fsJUueUvpw,patreon:167033503 | thumb:167033503.jpg | length:13:54
+        title:Parsing the flood (Trump's first 6 months) |date:2025-08-14 |src:youtube:ioHwixO5Ijk |thumb:ioHwixO5Ijk.jpg |length:49:52
         title:Am I a liberal? | date:2026-08-11 | src:youtube:QPNCs5A3iYo,patreon:166429634 | length:16:26 | thumb:166429634.jpg
         title:The Freedom Convoy | date:2026-07-19 | src:youtube:ilB3j3BTCTI,patreon:164228303 | thumb:164228303.jpg | length:2:41:06
         title:How should we feel about floor crossers? | date:2026-05-17 | src:youtube:N3csai2IFDU,patreon:158476239 | thumb:158476239.jpg | length:56:34
