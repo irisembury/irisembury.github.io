@@ -9,6 +9,7 @@
     body { overflow-y: scroll; --main-width: 848px; }
     .article { padding-top: 38px; }
     .article a:not(:hover) { text-decoration: none; }
+    .article .fine a:not(:hover) { text-decoration: 1px dotted underline var(--grey-a,#aaa); }
     .page-footer__links { display: none; }
     
     .text-panel { }
@@ -19,7 +20,7 @@
         .text-panel h3 { font-family: inherit; font-size: inherit; }
     
     .tab-buttons { padding: 0 10px; color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); display: flex; flex-wrap: wrap; text-align: center; }
-        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 7px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 8px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
         .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,#777); }
         .tab-buttons > div.selected {
             color: var(--grey-3,#333);
@@ -33,7 +34,7 @@
         }
     
     .tab-panels { font: 17px/23px Roboto,sans-serif; }
-        .tab-panels .fine { font: 15px/19px Roboto,sans-serif; }
+        .tab-panels .fine { font: 15px/20px Roboto,sans-serif; }
         .tab-panels > div { padding: 12px 25px; display: grid; gap: 10px; }
         .tab-panels > div:not(.selected) { display: none; }
     
@@ -42,20 +43,21 @@
     
         .widelinks {
             display: grid;
-            gap: 12px;
+            gap: 13px;
             max-width: 780px;
             margin: 8px auto;
+            font: 17px/22px Roboto,sans-serif;
         }
-            .widelinks > div {
+            .widelinks > div > div {
                 padding: 12px 20px 10px;
                 display: flex;
                 gap: 20px;
                 align-items: center;
-                border-left: none;
-                background-color: light-dark(#fff, #171819);
-                box-shadow: 0 0 5px #00000009;
+                border: 1px solid light-dark(#d7dadc,#2b3243);
+                border-left: 0;
+                background-color: light-dark(#f6f8ff, #171819);
             }
-            .widelinks p + p { margin-top: 2px; }
+            .widelinks p + p { margin-top: 3px; }
             .widelinks .big-icon .inline-icon { margin: 0; width: 25px; }
     
     /* ---- text tab ---- */
@@ -84,8 +86,15 @@
             width: 100%;
             margin: 10px auto;
         }
-        
-            .video-figure { max-width: 180px; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 5px; background-color: light-dark(#fff, #191a1b); box-shadow: 0 0 8px light-dark(#e0e0e0,#0000); }
+            .video-figure {
+                max-width: 180px;
+                width: 100%;
+                box-sizing: border-box;
+                padding: 10px;
+                border-radius: 5px;
+                background-color: light-dark(#eef3fd,#151b24);
+                border: 1px solid light-dark(#a9bfd6,#2b3243);
+            }
                 .video-figure .img-box { cursor: pointer; filter: grayscale(0.1); }
                     .video-figure .img-box a { display: block; }
                     .video-figure .img-box a:hover { text-decoration: none; }
@@ -114,13 +123,11 @@
     <div class="tab-panels">
         <div class="site-front">
             <div class="widelinks">
-                light-dark(#ff0000,#7b2c2f) | youtube | I upload [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://www.youtube.com/@IrisEmbury/streams) on YouTube.
+                light-dark(#ff0000,#7b2c2f) | youtube | I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube.
+                light-dark(#444444,#888888) | twitter | I post on Twitter [@irisembury](https://x.com/irisembury).
                 light-dark(#6677bb,#414f86) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
-                light-dark(#444444,#888888) | twitter | I tweet at [@irisembury](https://x.com/irisembury).
                 light-dark(#ff8800,#8f5125) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                light-dark(#4f5588,#2f4263) | tumblr | I still throw stuff on [Tumblr](https://irisembury.tumblr.com/) sometimes, if you're, uh, one of the people who's still on there.
                 light-dark(#444444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://patreon.com/cw/irisembury).
-                light-dark(#222,#999) | medium | I mirror some text posts on [Medium](https://medium.com/@irisembury).
             </div>
         </div>
         <div class="text-directory">
@@ -133,8 +140,7 @@
         </div>
         <div class="video-directory">
             <div class="text-panel auto-format" style="max-width: 800px;">
-                For a more complete list, check my uploads tab on [YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos).
-                Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
+                I don't always add every video to this page. For a more complete list, check [my uploads tab on YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos). Note that Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
             </div>
             <div>
                 <div class="video-index-grid"></div>
@@ -194,9 +200,11 @@ window.addEventListener('load', function() {
                 row = row.replaceAll('\\|', '&verbar;').split('|').map(c => c.trim());
                 if (row.length != 3) { return ''; }
                 return `
-                    <div class="" style="border-left: 3px solid ${ row[0] }">
-                        <div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div>
-                        <div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div>
+                    <div style="border-left: 3px solid ${ row[0] }">
+                        <div>
+                            <div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div>
+                            <div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div>
+                        </div>
                     </div>
                     `;
             }
