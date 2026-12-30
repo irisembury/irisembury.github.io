@@ -282,7 +282,8 @@ function afAux(str_in) {
             .replaceAll(/'/g, "&rsquo;")
             .replaceAll(/(>|^| |\()"/g, "$1&ldquo;")
             .replaceAll(/(\*|>|-)"(\w)/g, "$1&ldquo;$2")
-            .replaceAll(/"/g, "&rdquo;")
+            .replaceAll(/" /g, "&rdquo; ")
+            .replaceAll(/"/g, "<span class='rdquo'>&rdquo;</span>")
     }
     return str_in.replaceAll("---", '&mdash;').replaceAll("--", "&ndash;");
 }
@@ -967,7 +968,7 @@ function loadBody() {
                     </div>
                 </div>
                 <div class="page-footer__about">
-                    <p>This site is hosted via <a href="https://github.com/irisembury/irisembury.github.io">GitHub</a>. I have no association with any other person or organization. · Aspects of this site might not load perfectly if you're on mobile. If you're a mobile user, I hate you and the small amount of effort I put into making it so things don't break completely is more than you deserve. Get off your bed and use a normal computer. · For general inquiry: contact@irisembury.com</p>
+                    <p>This site is hosted via <a href="https://github.com/irisembury/irisembury.github.io">GitHub</a>. I have no association with any other person or organization. Aspects of this site might not load perfectly if you're on mobile. For general inquiry: contact@irisembury.com</p>
                 </div>
             </footer>`);
     }
@@ -987,6 +988,7 @@ function articleTop(chunk) {
             if (x.startsWith("title:")) { x = x.substring('title:'.length).trim(); if (x.length) { output.title = `<h1 class="for-toc">${ autoFormat(x) }</h1>`; } document.title = x; }
             if (x.startsWith("subtitle:")) { x = x.substring('subtitle:'.length).trim(); if (x.length) { output.subtitle = `<h2>${ autoFormat(x) }</h2>`; } }
             if (x.startsWith("date:")) { x = x.substring('date:'.length).trim(); if (x.length) { output.date = `<div class="page-date">${ dateFromISO(x) }</div>`; } }
+            if (x.startsWith("theme:")) { x = x.substring('theme:'.length).trim(); if (x.length) { document.querySelector('.page-header')?.classList.add(x); } }
             if (x.startsWith("mirrors:")) { x = x.substring('mirrors:'.length).trim(); if (x.length) { output.mirrors = `<div class="page-mirrors label-external">This page's contents were also posted in other places: ${ x.split(",").map(m => linkParse(m,2)).join("") }</div>`; } }
             if (x == "toc") { loadToc = true; }
             if (x == "wide") { HTML.classList.add("wider"); }

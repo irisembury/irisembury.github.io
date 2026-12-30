@@ -14,10 +14,10 @@
     
     .text-panel { }
         .text-panel > :first-child { margin-top: 0px; }
-        .text-panel p { margin-top: 10px; }
-        .text-panel h3 { margin-top: 16px; }
-        .text-panel li { margin-top: 6px; }
-        .text-panel h3 { font-family: inherit; font-size: inherit; }
+        .text-panel p { margin-top: 13px; }
+        .text-panel h3 { margin-top: 18px; }
+        .text-panel li { margin-top: 10px; }
+        .text-panel h3 { font-family: Roboto,Arial,sans-serif; color: inherit; font-size: inherit; }
     
     .tab-buttons { padding: 0 10px; color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); display: flex; flex-wrap: wrap; text-align: center; }
         .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 8px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
@@ -54,7 +54,7 @@
                 gap: 20px;
                 align-items: center;
                 background-color: light-dark(#fff, #171819);
-                border: 1px solid light-dark(#e3e4e5,#1c1f25);
+                border: 1px solid light-dark(#d8d9da,#1c1f25);
                 border-left: 0;
             }
             .widelinks p + p { margin-top: 3px; }
@@ -92,8 +92,8 @@
                 box-sizing: border-box;
                 padding: 10px;
                 border-radius: 5px;
-                background-color: light-dark(#eef3fd,#151b24);
-                border: 1px solid light-dark(#a9bfd6,#2b3243);
+                background-color: light-dark(#f0f1f2,#161718);
+                border: 1px solid light-dark(#b6bbc5,#1d1e1f);
             }
                 .video-figure .img-box { cursor: pointer; filter: grayscale(0.1); }
                     .video-figure .img-box a { display: block; }
@@ -104,7 +104,6 @@
                 .video-figure figcaption { text-align: left; font: 17px/21px Roboto,Arial,sans-serif; display: grid; gap: 1px; padding: 4px 6px; box-sizing: border-box; }
                     .video-figure figcaption .video-title { }
                     .video-figure figcaption .video-date { color: var(--grey-6,#666); white-space: nowrap; }
-
     
     .links-panel { display: flex; gap: 10px 14px; flex-wrap: wrap; margin-top: 7px; }
         .links-panel .inline-icon { border-radius: 23% !important; width: 38px; margin: 0; display: block; }
@@ -116,18 +115,21 @@
 <div id="page">
 <div>
     <div class="main-layout tab-buttons">
-        <div class="site-front">My links</div>
-        <div class="video-directory">Videos</div>
+        <div class="site-front">About me</div>
         <div class="text-directory">Text files</div>
+        <div class="video-directory">Videos</div>
+        <div class="livestream-vods">Livestream</div>
     </div>
     <div class="tab-panels">
         <div class="site-front">
-            <div class="widelinks">
-                light-dark(#ff0000,#7b2c2f) | youtube | I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube.
-                light-dark(#444444,#888888) | twitter | I post on Twitter [@irisembury](https://x.com/irisembury).
-                light-dark(#6677bb,#414f86) | discord | I have a public [Discord server](/discord/index.html) you could join. - .If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
-                light-dark(#ff8800,#8f5125) | substack | I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                light-dark(#444444,#060606) | patreon | I mirror videos and some posts on [Patreon](https://patreon.com/cw/irisembury).
+            <div class="text-panel auto-format" style="font-family:Georgia,serif">
+                I'm Iris Embury. I'm {age-from:1994-03-07} years old, I live in Canada, and I'm online fighting [a war on two fronts](https://x.com/irisembury/status/2120644044816785760) against extremism and in defense of liberal democracy.
+                # Links:
+                * I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube.
+                * I post on Twitter [@irisembury](https://x.com/irisembury).
+                * I have a public [Discord server](/discord/index.html) you could join. If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
+                * I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
+                * I mirror videos and some posts on [Patreon](https://patreon.com/cw/irisembury).
             </div>
         </div>
         <div class="text-directory">
@@ -144,6 +146,20 @@
             </div>
             <div>
                 <div class="video-index-grid"></div>
+            </div>
+        </div>
+        <div class="livestream-vods">
+            
+            <div>
+                <div style="aspect-ratio: 16 / 9; max-width: 960px;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/videoseries?list=PLegi-vPAGqfY"
+                        title="YouTube Livestream Playlist"
+                        style="width: 100%; height: 100%; border: 0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                    </div>
             </div>
         </div>
     </div>
@@ -189,28 +205,6 @@ window.addEventListener('load', function() {
         window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
     
-    /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
-                                    sort stuff by date                                
-    */
-    
-    let fgrid = document.querySelector('.widelinks');
-    if (fgrid) {
-        fgrid.innerHTML = fgrid.innerHTML.split('\n').map(n => n.trim()).filter(n => n).map(
-            row => {
-                row = row.replaceAll('\\|', '&verbar;').split('|').map(c => c.trim());
-                if (row.length != 3) { return ''; }
-                return `
-                    <div style="border-left: 3px solid ${ row[0] }">
-                        <div>
-                            <div class="label-external big-icon"><span class="inline-icon ${ row[1] }-logo"></span></div>
-                            <div>${ lineFormat(row[2].replaceAll(' - ','\n')) }</div>
-                        </div>
-                    </div>
-                    `;
-            }
-        ).join('')
-    }
-    
     
     /* ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
                                          text tab                                     
@@ -241,6 +235,7 @@ window.addEventListener('load', function() {
         lies-warren-clinton | Lies about Elizabeth Warren and Hillary Clinton | 2024-12-19
         maid | Medical Assistance in Dying in Canada | 2026-09-14
         mark-robinson | Mark Robinson | 2024-12-15
+        notwithstanding-clause | What is the Notwithstanding clause? | 2026-12-27
         pierre-poilievre | The many problems with Pierre Poilievre | 2026-08-03
         political-livestreamers | Political livestreamers: Hasan Piker, Asmongold, & the Piker--Klein feud | 2026-11-28
         poor-things | Poor Things (film) | 2024-10-31
@@ -271,6 +266,7 @@ window.addEventListener('load', function() {
     */
     
     const videoList = `
+        title:What is the Notwithstanding Clause? |src:youtube:pYTOkBV2Ihw,patreon:179509293 |date:2026-12-23 |length:15:50 |thumb:179509293.jpg
         title:Quebec Law 21 ('An Act respecting the laicity of the State') |src:youtube:-tYdXD5sEiE,patreon:178677359 |thumb:178677359-2.jpg |date:2026-12-18 |length:18:00
         title:Liberals planted 'MCGA' buttons at CPC event |src:youtube:Ewi2O4Fc6N4 |date:2026-12-16 |length:8:14
         title:A video about livestreamers |date:2026-12-14 |src:youtube:2FGdIPHzesg |thumb:2FGdIPHzesg.jpg |length:1:15:36
