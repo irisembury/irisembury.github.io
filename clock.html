@@ -2,6 +2,7 @@
 <html>
     <head>
         <style>
+        html { background-color: #101010; }
         body {
             margin: 0;
             overflow: hidden;
@@ -36,7 +37,7 @@
                 const minutes = String(now.getMinutes()).padStart(2, '0');
                 const hours12 = now.getHours() % 12;
                 const meridian = hours >= 12 ? "pm" : "am";
-                document.getElementById('clock').innerHTML = `${year}-${month}-${day} (${mo[now.getMonth()]}) / ${hours}:${minutes} (${hours12}:${minutes}${meridian}) ET`;
+                document.getElementById('clock').innerHTML = `${year}-${month}-${day} (${mo[now.getMonth()]}) | ${hours}:${minutes} ET (${hours12}:${minutes}${meridian})`;
             }
             setInterval(updateClock, 60000);
             updateClock();

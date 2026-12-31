@@ -118,14 +118,13 @@
         <div class="site-front">About me</div>
         <div class="text-directory">Text files</div>
         <div class="video-directory">Videos</div>
-        <div class="livestream-vods">Livestream</div>
     </div>
     <div class="tab-panels">
         <div class="site-front">
             <div class="text-panel auto-format" style="font-family:Georgia,serif">
                 I'm Iris Embury. I'm {age-from:1994-03-07} years old, I live in Canada, and I'm online fighting [a war on two fronts](https://x.com/irisembury/status/2120644044816785760) against extremism and in defense of liberal democracy.
                 # Links:
-                * I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube.
+                * I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube (playlist [here](https://www.youtube.com/playlist?list=PLegi-vPAGqfY\)).
                 * I post on Twitter [@irisembury](https://x.com/irisembury).
                 * I have a public [Discord server](/discord/index.html) you could join. If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
                 * I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
@@ -141,23 +140,11 @@
             <div class="page-list"></div>
         </div>
         <div class="video-directory">
-            <div class="text-panel auto-format" style="max-width: 800px;">
+            <div class="text-panel auto-format">
                 I don't always add every video to this page. For a more complete list, check [my uploads tab on YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos). Note that Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
             </div>
             <div>
                 <div class="video-index-grid"></div>
-            </div>
-        </div>
-        <div class="livestream-vods">
-            
-            <div>
-                <div style="aspect-ratio: 16 / 9; max-width: 960px;">
-                    <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLegi-vPAGqfY"
-                        title="YouTube Livestream Playlist"
-                        style="width: 100%; height: 100%; border: 0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen
-                    ></iframe>
-                    </div>
             </div>
         </div>
     </div>
@@ -264,16 +251,21 @@ window.addEventListener('load', function() {
     */
     
     const videoList = `
+        title:Clarifying what I said about race realism |src:youtube:lUZV8_pal-g |date:2026-12-22 |length:23:41
+        title:Collargate investigation |src:youtube:IRxnpHQRTgI |date:2026-11-19 |length:23:41
+        title:Steven Bonnell convo 3 |src:youtube:L_5i53QNrnk |date:2026-12-17 |length:1:43:22
+        title:Steven Bonnell convo 2 |src:youtube:Als-59e33Qw |date:2026-11-22 |length:1:06:21
+        title:Steven Bonnell convo |src:youtube:SiqGULtKqHU |date:2026-11-15 |length:1:30:46
         title:What is the Notwithstanding Clause? |src:youtube:pYTOkBV2Ihw,patreon:179509293 |date:2026-12-23 |length:15:50 |thumb:179509293.jpg
         title:Quebec Law 21 ('An Act respecting the laicity of the State') |src:youtube:-tYdXD5sEiE,patreon:178677359 |thumb:178677359-2.jpg |date:2026-12-18 |length:18:00
-        title:Liberals planted 'MCGA' buttons at CPC event |src:youtube:Ewi2O4Fc6N4 |date:2026-12-16 |length:8:14
+        title:Liberals planted 'MCGA' buttons at CPC event |src:youtube:Ewi2O4Fc6N4 |thumb:Ewi2O4Fc6N4.jpg |date:2026-12-16 |length:8:14
         title:A video about livestreamers |date:2026-12-14 |src:youtube:2FGdIPHzesg |thumb:2FGdIPHzesg.jpg |length:1:15:36
         title:Toronto mayoral race (Olivia Chow) | date:2026-10-28 | src:youtube:gFBtpeRY0LM | thumb:gFBtpeRY0LM.jpg | length:17:18
         title:Destiny versus Finkelstein | date:2026-10-20 | src:youtube:2jY-wfdKkyw,patreon:172891823 | thumb:172891823.jpg | length:44:24
         title:Is Canada going to split up? | date:2026-10-12 | src:patreon:172199226,youtube:Q_ltXhrXb6s | thumb:172199226.jpg | length:10:13
         title:Macklemore, Ed Sheeran | date:2026-10-10 | src:youtube:_lfRiHlNFbc,patreon:172218877 | thumb:172218877.jpg | length:41:18
-        title:Thoughts on Leftist YouTube | date:2026-09-25 | src:youtube:R_xfJqp3M4g,patreon:171931256 | length:1:17:57 | thumb:1719312562.jpg
-        title:Medical Assistance in Dying (MAiD) | date:2026-09-16 | src:patreon:169696851,youtube:0n0edHbri5k | length:13:32 | thumb:1696968512.jpg
+        title:Thoughts on Leftist YouTube | date:2026-09-25 | src:youtube:R_xfJqp3M4g,patreon:171931256 | length:1:17:57 | thumb:1719312561.jpg
+        title:Medical Assistance in Dying (MAiD) | date:2026-09-16 | src:patreon:169696851,youtube:0n0edHbri5k | length:13:32 | thumb:1696968511.jpg
         title:Mark Carney | date:2026-08-18 | src:youtube:5fsJUueUvpw,patreon:167033503 | thumb:167033503.jpg | length:13:54
         title:Parsing the flood (Trump's first 6 months) |date:2025-08-14 |src:youtube:ioHwixO5Ijk |thumb:ioHwixO5Ijk.jpg |length:49:52
         title:Am I a liberal? | date:2026-08-11 | src:youtube:QPNCs5A3iYo,patreon:166429634 | length:16:26 | thumb:166429634.jpg

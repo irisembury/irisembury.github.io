@@ -63,7 +63,7 @@
 
     .page-header { border-bottom: 19px solid light-dark(#babbbc,#1c1d1e); background-color: light-dark(#13171a,#08080b); position: relative; display: flex; align-items: center; justify-content: center; padding: 18px 11px 6px; }
     .page-header.red { border-color: light-dark(#77383e,#341316); }
-    .page-header.blue { border-color: light-dark(#4b576a,#1c2430); }
+    .page-header.blue { border-color: light-dark(#4d6182,#1c2430); }
         .header__namebox { width: var(--main-width); }
             .header__name { margin-inline: -8px; padding: 0px 8px; color: white; font-size: 30px; }
             .header__name:hover { filter: drop-shadow(0 0 6px #999); }
