@@ -7,7 +7,10 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <style>
     body { overflow-y: scroll; --main-width: 848px; }
-    .article { padding-top: 38px; }
+    
+    .page-header { display: none; }
+    
+    .article { padding-top: 29px; }
     .article a:not(:hover) { text-decoration: none; }
     .article .fine a:not(:hover) { text-decoration: 1px dotted underline var(--grey-a,#aaa); }
     .page-footer__links { display: none; }
@@ -19,13 +22,13 @@
         .text-panel li { margin-top: 10px; }
         .text-panel h3 { font-family: Roboto,Arial,sans-serif; color: inherit; font-size: inherit; }
     
-    .tab-buttons { padding: 0 10px; color: var(--grey-8,grey); font: 400 16px/1 'DM Sans',Roboto,sans-serif,sans-serif; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); border-top: 1px solid var(--grey-d,lightgrey); display: flex; flex-wrap: wrap; text-align: center; }
-        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 10px 13px 8px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+    .tab-buttons { padding: 0 10px; color: var(--grey-8,grey); font: 400 16px/1 'Segoe UI',system-ui; gap: 11px; margin-block: 0px 14px; border-bottom: 1px solid var(--grey-c,silver); display: flex; flex-wrap: wrap; text-align: center; }
+        .tab-buttons > div { min-width: 47px; border-bottom: 2px solid transparent; padding: 8px 13px 9px; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
         .tab-buttons > div:hover { background-color: var(--grey-e,#eee); color: var(--grey-7,#777); }
         .tab-buttons > div.selected {
-            color: var(--grey-3,#333);
-            border-color: light-dark(#4c4c4c,#72747b);
-            font-weight: 700;
+            color: light-dark(#3f3f3f,#e5e5e5);
+            border-color: light-dark(#494949,#8c8c8c);
+            font-weight: 600;
         }
         
         @media (max-width: 480px) {
@@ -79,22 +82,9 @@
     
     
     /* ---- video tab ---- */
-        
-        .video-index-grid {
-            display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
-            max-width: 754px;
-            width: 100%;
-            margin: 10px auto;
-        }
-            .video-figure {
-                max-width: 180px;
-                width: 100%;
-                box-sizing: border-box;
-                padding: 10px;
-                border-radius: 5px;
-                background-color: light-dark(#f0f1f2,#161718);
-                border: 1px solid light-dark(#b6bbc5,#1d1e1f);
-            }
+    
+        .video-index-grid { display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); max-width: 754px; width: 100%; margin: 10px auto; }
+            .video-figure { max-width: 180px; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 5px; background-color: light-dark(#f3f4f6,#141516); border: 1px solid light-dark(#c4c9d3,#1d1e1f); }
                 .video-figure .img-box { cursor: pointer; filter: grayscale(0.1); }
                     .video-figure .img-box a { display: block; }
                     .video-figure .img-box a:hover { text-decoration: none; }
@@ -115,20 +105,20 @@
 <div id="page">
 <div>
     <div class="main-layout tab-buttons">
-        <div class="site-front">About me</div>
-        <div class="text-directory">Text files</div>
+        <div class="text-directory">Documents</div>
         <div class="video-directory">Videos</div>
+        <div class="site-front">About me</div>
     </div>
     <div class="tab-panels">
         <div class="site-front">
             <div class="text-panel auto-format" style="font-family:Georgia,serif">
-                I'm Iris Embury. I'm {age-from:1994-03-07} years old, I live in Canada, and I'm online fighting [a war on two fronts](https://x.com/irisembury/status/2120644044816785760) against extremism and in defense of liberal democracy.
+                I'm Iris Embury. I'm {age-from:1994-03-07} years old, I live in Canada, and I'm online fighting [a war on two fronts]("https://x.com/irisembury/status/2120644044816785760") against extremism and in defense of liberal democracy.
                 # Links:
-                * I post [videos](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos) and [livestream](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams) on YouTube (playlist [here](https://www.youtube.com/playlist?list=PLegi-vPAGqfY\)).
-                * I post on Twitter [@irisembury](https://x.com/irisembury).
-                * I have a public [Discord server](/discord/index.html) you could join. If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
-                * I have a Substack account, [@irisembury](https://substack.com/@irisembury), where I post to, confusingly, my publication of the same name, [Iris Embury](https://irisembury.substack.com).
-                * I mirror videos and some posts on [Patreon](https://patreon.com/cw/irisembury).
+                * I post [videos]("https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos") and [livestream]("https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/streams") on YouTube, playlist [here]("https://www.youtube.com/playlist?list=PLegi-vPAGqfY").
+                * I post on Twitter [@irisembury]("https://x.com/irisembury").
+                * I have a public [Discord server]("/discord/index.html") you could join. If you want to message me on Discord (@irisembury), my DMs are open only to people who are members on this server (you don't need to friend-request me).
+                * I have a Substack account, [@irisembury]("https://substack.com/@irisembury"), where I post to, confusingly, my publication of the same name, [Iris Embury]("https://irisembury.substack.com").
+                * I mirror videos and some posts on [Patreon]("https://patreon.com/cw/irisembury").
             </div>
         </div>
         <div class="text-directory">
@@ -136,12 +126,11 @@
                 <div><a href="page/public-record/index.html">Public record (public figure statements)<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; ongoing, continually-updated catalogue of various public figure&rsquo;s statements with full receipts</div>
                 <div><a href="page/destiny-lawsuit/index.html">Steven Bonnell: Lawsuit<span class="nowrap"><span class="inline-icon pin-icon"></span></span></a> &mdash; compiling info about this recently</div>
             </div>
-            <hr>
             <div class="page-list"></div>
         </div>
         <div class="video-directory">
             <div class="text-panel auto-format">
-                I don't always add every video to this page. For a more complete list, check [my uploads tab on YouTube](https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos). Note that Patreon links aren't paywalled. It's just an alternate video source in case anything ever goes wrong with YouTube.
+                I don't always add every video to this page. For a more complete list, check [my uploads tab on YouTube]("https://youtube.com/channel/UCXadODjAtT72eYW6xCGyuUA/videos"). Note that Patreon links aren't paywalled; it's just an alternate video source in case anything ever goes wrong with YouTube.
             </div>
             <div>
                 <div class="video-index-grid"></div>
@@ -209,7 +198,7 @@ window.addEventListener('load', function() {
         fetishism-politics | Fetishism and politics | 2024-11-14
         floor-crossings | Floor crossings | 2026-04-17
         freedom-convoy | What was the Freedom Convoy? | 2026-06-15
-        how-bad-is-america | How bad is America? | 2026-07-01
+        how-bad-is-america-really | How bad is America? | 2026-07-01
         immigration | Thoughts on immigration | 2025-11-06
         india | Notes on India | 2025-10-24
         israel-palestine | Israel and Palestine | 2025-07-27
@@ -296,7 +285,7 @@ window.addEventListener('load', function() {
             if (indx != -1) { vobj.thumb = `url('https://img.youtube.com/vi/${ vobj.src[indx].substring(vobj.src[indx].indexOf(':') + 1) }/sddefault.jpg')`; }
             else {vobj.thumb = 'black' }
         }
-        return `<figure class="video-figure"><div class="img-box"><a href="${ linkParse(vobj.src.reverse()[0],0) }"><div class="img" loading="lazy" style="background-image:${ vobj.thumb }">${ vobj.length ?`<span class="timecard no-select">${ vobj.length }</span>` :"" }</div></a></div><figcaption><div class="video-title">${ vobj.title }</div><div class="video-sources">${ vobj.src.map(n => linkParse(n,1)).join(" | ") }</div><div class="video-date"><span>${ dateFromISO(vobj.date) }</span></div></figcaption></figure>` }
+        return `<figure class="video-figure"><div class="img-box"><a href="${ externalDomainParse(vobj.src.reverse()[0],0) }"><div class="img" loading="lazy" style="background-image:${ vobj.thumb }">${ vobj.length ?`<span class="timecard no-select">${ vobj.length }</span>` :"" }</div></a></div><figcaption><div class="video-title">${ vobj.title }</div><div class="video-sources">${ vobj.src.map(n => externalDomainParse(n,1)).join(" | ") }</div><div class="video-date"><span>${ dateFromISO(vobj.date) }</span></div></figcaption></figure>` }
     ).join('');
     
     document.querySelector('.video-index-grid')?.insertAdjacentHTML('beforeend', videoList);

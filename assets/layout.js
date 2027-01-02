@@ -84,7 +84,8 @@ function scrollToTop() {
     history.replaceState(null, "", window.location.pathname);
     document.getElementById("toc")?.scrollTo({ behavior: "smooth", top: 0 })
 }
-function linkParse(string_in, mode = 0, separator = ":") {
+
+function externalDomainParse(string_in, mode = 0, separator = ":") {
     /* 0 = link, 1 = tag, 3 = tag with icon */
     let [sitename, id] = string_in.trim().split(separator, 2);
     let ans = {
@@ -117,7 +118,7 @@ function linkParse(string_in, mode = 0, separator = ":") {
     if (ans[sitename] && ans[sitename][mode]) {
         return ans[sitename][mode];
     }
-    console.error('linkParse: ' + sitename + ', ' + mode + ' (' + string_in + ')')
+    console.error('externalDomainParse: ' + sitename + ', ' + mode + ' (' + string_in + ')')
     return '';
 }
 function parseObj(entry, ...requiredFields) {
@@ -142,12 +143,12 @@ function parseObj(entry, ...requiredFields) {
         a.insertAdjacentHTML("afterbegin", unwrapSeconds(a.href.substring(a.href.indexOf("?t=") + 3)));
     }
 */
-function linkReplace(chunk) {
+function linkParse(chunk) {
     /* First: [this](https://example.com) format: */
-    chunk = chunk.replace(/\[([^\]]*)\]\(([^\s]+)\)/g, (match, displayText, linkUrl) => {
-        /* This demands on the user that if your target includes a space, write that in as %20, e.g. /media/Chrystia%20Freeland.jpg */
-        displayText = displayText.trim();
+    chunk = chunk.replace(/\[([^[\]\r\n]+)\]\("((?:\\.|[^"\\])*)"\)/g, (match, displayText, linkUrl) => {
+        /* required format: strictly [text]("link") */
         
+        displayText = displayText.trim();
         if (!linkUrl.startsWith('http') && (linkUrl.endsWith(".png") || linkUrl.endsWith(".jpg") || linkUrl.endsWith(".jpeg"))) {
             let lastSpace = displayText.lastIndexOf(' ') + 1;
             return `<a onclick="setLightbox('${ linkUrl}')" class="pseudo-link" title="View in gallery: ${ linkUrl.split("/").slice(-1).join('') }">${ displayText.substring(0, lastSpace) + displayText.substring(lastSpace) }<span class="nowrap"><span class="inline-icon lightbox-link"></span></a>`
@@ -258,7 +259,7 @@ function getDomain() {
 function autoFormat(_string) {
     if (!_string) return _string;
     _string = _string.replaceAll("\\[", "&#91;").replaceAll("\\]", "&#93;");
-    _string = linkReplace(_string.trim());
+    _string = linkParse(_string.trim());
     let output = "";
     while (true) {
         const openTag = _string.indexOf("<");
@@ -919,11 +920,17 @@ function interpreter(argValue) {
     return input.join('');
 }
 function loadBody() {
+    let rootpath = getRootPath();
     document.body.insertAdjacentHTML("afterbegin", `
         <header class="page-header">
-            <div class="header__namebox"><a class="header__name" href="${ getRootPath() }index.html">Iris Embury</a></div>
-            <div class="gear"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="currentcolor" d="M13.85 22.25h-3.7c-.74 0-1.36-.54-1.45-1.27l-.27-1.89c-.27-.14-.53-.29-.79-.46l-1.8.72c-.7.26-1.47-.03-1.81-.65L2.2 15.53c-.35-.66-.2-1.44.36-1.88l1.53-1.19c-.01-.15-.02-.3-.02-.46 0-.15.01-.31.02-.46l-1.52-1.19c-.59-.45-.74-1.26-.37-1.88l1.85-3.19c.34-.62 1.11-.9 1.79-.63l1.81.73c.26-.17.52-.32.78-.46l.27-1.91c.09-.7.71-1.25 1.44-1.25h3.7c.74 0 1.36.54 1.45 1.27l.27 1.89c.27.14.53.29.79.46l1.8-.72c.71-.26 1.48.03 1.82.65l1.84 3.18c.36.66.2 1.44-.36 1.88l-1.52 1.19c.01.15.02.3.02.46s-.01.31-.02.46l1.52 1.19c.56.45.72 1.23.37 1.86l-1.86 3.22c-.34.62-1.11.9-1.8.63l-1.8-.72c-.26.17-.52.32-.78.46l-.27 1.91c-.1.68-.72 1.22-1.46 1.22zm-3.23-2h2.76l.37-2.55.53-.22c.44-.18.88-.44 1.34-.78l.45-.34 2.38.96 1.38-2.4-2.03-1.58.07-.56c.03-.26.06-.51.06-.78s-.03-.53-.06-.78l-.07-.56 2.03-1.58-1.39-2.4-2.39.96-.45-.35c-.42-.32-.87-.58-1.33-.77l-.52-.22-.37-2.55h-2.76l-.37 2.55-.53.21c-.44.19-.88.44-1.34.79l-.45.33-2.38-.95-1.39 2.39 2.03 1.58-.07.56a7 7 0 0 0-.06.79c0 .26.02.53.06.78l.07.56-2.03 1.58 1.38 2.4 2.39-.96.45.35c.43.33.86.58 1.33.77l.53.22.38 2.55z"></path><circle fill="currentcolor" cx="12" cy="12" r="3.5"></circle></svg></div>
+            <div class="header__box">
+                <a class="header__name" href="${ rootpath }index.html">Iris Embury</a>
+                <a class="header__btn" href="${ rootpath+'?tab=text' }">Documents</a>
+                <a class="header__btn" href="${ rootpath+'?tab=videos' }">Videos</a>
+                <a class="header__btn" href="${ rootpath+'?tab=about' }">About Me</a>
+            </div>
         </header>
+        <div class="gear"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="currentcolor" d="M13.85 22.25h-3.7c-.74 0-1.36-.54-1.45-1.27l-.27-1.89c-.27-.14-.53-.29-.79-.46l-1.8.72c-.7.26-1.47-.03-1.81-.65L2.2 15.53c-.35-.66-.2-1.44.36-1.88l1.53-1.19c-.01-.15-.02-.3-.02-.46 0-.15.01-.31.02-.46l-1.52-1.19c-.59-.45-.74-1.26-.37-1.88l1.85-3.19c.34-.62 1.11-.9 1.79-.63l1.81.73c.26-.17.52-.32.78-.46l.27-1.91c.09-.7.71-1.25 1.44-1.25h3.7c.74 0 1.36.54 1.45 1.27l.27 1.89c.27.14.53.29.79.46l1.8-.72c.71-.26 1.48.03 1.82.65l1.84 3.18c.36.66.2 1.44-.36 1.88l-1.52 1.19c.01.15.02.3.02.46s-.01.31-.02.46l1.52 1.19c.56.45.72 1.23.37 1.86l-1.86 3.22c-.34.62-1.11.9-1.8.63l-1.8-.72c-.26.17-.52.32-.78.46l-.27 1.91c-.1.68-.72 1.22-1.46 1.22zm-3.23-2h2.76l.37-2.55.53-.22c.44-.18.88-.44 1.34-.78l.45-.34 2.38.96 1.38-2.4-2.03-1.58.07-.56c.03-.26.06-.51.06-.78s-.03-.53-.06-.78l-.07-.56 2.03-1.58-1.39-2.4-2.39.96-.45-.35c-.42-.32-.87-.58-1.33-.77l-.52-.22-.37-2.55h-2.76l-.37 2.55-.53.21c-.44.19-.88.44-1.34.79l-.45.33-2.38-.95-1.39 2.39 2.03 1.58-.07.56a7 7 0 0 0-.06.79c0 .26.02.53.06.78l.07.56-2.03 1.58 1.38 2.4 2.39-.96.45.35c.43.33.86.58 1.33.77l.53.22.38 2.55z"></path><circle fill="currentcolor" cx="12" cy="12" r="3.5"></circle></svg></div>
         <div class="menu">
             <div class="grid">
                 <h3>Display:</h3>
@@ -968,7 +975,7 @@ function loadBody() {
                     </div>
                 </div>
                 <div class="page-footer__about">
-                    <p>This site is hosted via <a href="https://github.com/irisembury/irisembury.github.io">GitHub</a>. I have no association with any other person or organization. Aspects of this site might not load perfectly if you're on mobile. For general inquiry: contact@irisembury.com</p>
+                    <p>This page is hosted via <a href="https://github.com/irisembury/irisembury.github.io">GitHub</a>. I have no association with any other person or organization. Aspects of this site might not load perfectly if you're on mobile. For general inquiry: contact@irisembury.com</p>
                 </div>
             </footer>`);
     }
@@ -989,7 +996,7 @@ function articleTop(chunk) {
             if (x.startsWith("subtitle:")) { x = x.substring('subtitle:'.length).trim(); if (x.length) { output.subtitle = `<h2>${ autoFormat(x) }</h2>`; } }
             if (x.startsWith("date:")) { x = x.substring('date:'.length).trim(); if (x.length) { output.date = `<div class="page-date">${ dateFromISO(x) }</div>`; } }
             if (x.startsWith("theme:")) { x = x.substring('theme:'.length).trim(); if (x.length) { document.querySelector('.page-header')?.classList.add(x); } }
-            if (x.startsWith("mirrors:")) { x = x.substring('mirrors:'.length).trim(); if (x.length) { output.mirrors = `<div class="page-mirrors label-external">This page's contents were also posted in other places: ${ x.split(",").map(m => linkParse(m,2)).join("") }</div>`; } }
+            if (x.startsWith("mirrors:")) { x = x.substring('mirrors:'.length).trim(); if (x.length) { output.mirrors = `<div class="page-mirrors label-external">This page's contents were also posted in other places: ${ x.split(",").map(m => externalDomainParse(m,2)).join("") }</div>`; } }
             if (x == "toc") { loadToc = true; }
             if (x == "wide") { HTML.classList.add("wider"); }
             if (x.toLowerCase() == "unsetwidth") {

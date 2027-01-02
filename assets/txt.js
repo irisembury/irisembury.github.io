@@ -1,6 +1,6 @@
 "use strict"
 
-function linkReplace(chunk) {
+function linkParse(chunk) {
     chunk = chunk.replace(/\[([^\]]*)\]\((.+?[^\\])\)/g, (match, displayText, linkUrl) => {
         linkUrl = linkUrl.replaceAll('&#41;', ')');
         displayText = displayText.trim();
@@ -29,7 +29,7 @@ function init()
                     else if (parts[1].startsWith("-") || parts[1].startsWith("* ")) {
                         parts[1] = `<div class="hanging">${ parts[1] }</div>`;
                     }
-                    parts[1] = linkReplace(parts[1]);
+                    parts[1] = linkParse(parts[1]);
                     parts[1] = parts[1].replace(/\*\*(.+?)\*\*/g, '<span class="emphasis">$1</span>').replace(/\{([^:}]+):([^}]+)\}/g, '<span class="$1">$2</span>');
                     
                     return `<div><div>${ parts[0].replaceAll(' ','&nbsp;') }</div><div>${ parts[1] }</div></div>`
